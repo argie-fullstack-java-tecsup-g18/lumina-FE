@@ -107,9 +107,9 @@ Note: Structure is in initial setup phase and will evolve as features are implem
 
 ### Styling
 - **CSS strategy**: Tailwind CSS v4 utility-first
-- **Design system**: CSS-first configuration declared with `@theme` in `src/index.css` (custom colors, font sizes, and `@utility` classes)
+- **Design system**: CSS-first configuration declared with `@theme` in `src/styles/global.css` (custom colors, font sizes, and `@utility` classes)
 - **Configuration**: No `tailwind.config.js`; Tailwind CSS v4 is configured entirely in CSS via `@theme` (do not reintroduce a JS/TS config file)
-- **Component styling**: Tailwind classes inline; global styles in `src/index.css`
+- **Component styling**: Tailwind classes inline; global styles in `src/styles/global.css`
 - **Responsive design**: Mobile-first breakpoints
 - **Fonts**
   - **Title font**: Fraunces

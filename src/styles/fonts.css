@@ -3,7 +3,7 @@
 /* Fraunces - Regular (400) */
 @font-face {
   font-family: "Fraunces";
-  src: url("./assets/fonts/fraunces/Fraunces_72pt-Regular.ttf") format("truetype");
+  src: url("../assets/fonts/fraunces/Fraunces_72pt-Regular.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -12,7 +12,7 @@
 /* Fraunces - SemiBold (600) */
 @font-face {
   font-family: "Fraunces";
-  src: url("./assets/fonts/fraunces/Fraunces_72pt-SemiBold.ttf") format("truetype");
+  src: url("../assets/fonts/fraunces/Fraunces_72pt-SemiBold.ttf") format("truetype");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
