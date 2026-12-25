@@ -1,5 +1,23 @@
 /* FRAUNCES - Titulares */
 
+/* Fraunces - Thin (100) */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces/Fraunces_72pt-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fraunces - Light (300) */
+@font-face {
+  font-family: "Fraunces";
+  src: url("../assets/fonts/fraunces/Fraunces_72pt-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Fraunces - Regular (400) */
 @font-face {
   font-family: "Fraunces";
