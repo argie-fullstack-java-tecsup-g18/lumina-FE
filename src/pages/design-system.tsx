@@ -1,0 +1,160 @@
+import React from 'react'
+
+export const DesignSystemPage: React.FC = () => {
+  return (
+    <div className="space-y-6">
+
+      <section className='mx-auto max-w-7xl space-y-12 my-10 pb-6'>
+        <header className="mb-10">
+          <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
+            Paleta de colores
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+            Muestrario de colores
+          </h1>
+        </header>
+
+        <div className="mb-8 flex flex-wrap gap-2">
+          <div className="w-[150px] h-[150px] rounded bg-espresso flex flex-col items-start justify-start px-4 text-sm text-white text-left">
+            <span>#271C16</span>
+            <span className="mt-2 text-white espresso text-left">Espresso</span>
+          </div>
+          <div className="w-[150px] h-[150px] rounded bg-charcoal flex flex-col items-start justify-start px-4 text-sm text-white text-left">
+            <span>#33302D</span>
+            <span className="mt-2 text-white charcoal text-left">Carbón</span>
+          </div>
+          <div className="w-[150px] h-[150px] rounded bg-taupe flex flex-col items-start justify-start px-4 text-sm text-white text-left">
+            <span>#867565</span>
+            <span className="mt-2 text-white taupe text-left">Topo</span>
+          </div>
+          <div className="w-[150px] h-[150px] rounded bg-greige flex flex-col items-start justify-start px-4 text-sm text-black text-left">
+            <span>#D6CEC3</span>
+            <span className="mt-2 text-charcoal greige text-left">Beige grisáceo</span>
+          </div>
+          <div className="w-[150px] h-[150px] rounded bg-linen flex flex-col items-start justify-start px-4 text-sm text-black text-left">
+            <span>#F1EDE4</span>
+            <span className="mt-2 text-charcoal linen text-left">Lino</span>
+          </div>
+          <div className="w-[150px] h-[150px] rounded bg-ivory flex flex-col items-start justify-start px-4 text-sm text-black text-left">
+            <span>#F5F2EB</span>
+            <span className="mt-2 text-charcoal ivory text-left">Marfil</span>
+          </div>
+          <div className="w-[150px] h-[150px] rounded bg-caramel flex flex-col items-start justify-start px-4 text-sm text-white text-left">
+            <span>#AD784E</span>
+            <span className="mt-2 text-white caramel text-left">Caramelo</span>
+          </div>
+          <div className="w-[150px] h-[150px] rounded bg-warm-gray flex flex-col items-start justify-start px-4 text-sm text-white text-left">
+            <span>#6F6D6C</span>
+            <span className="mt-2 text-white warm-gray text-left">Gris cálido</span>
+          </div>
+          <div className="w-[150px] h-[150px] rounded bg-warm-white flex flex-col items-start justify-start px-4 text-sm text-black text-left">
+            <span>#F7F6F4</span>
+            <span className="mt-2 text-charcoal warm-white text-left">Blanco cálido</span>
+          </div>
+        </div>
+
+      </section>
+
+      <section className='mx-auto max-w-7xl space-y-12 my-10 pb-6'>
+        <header className="mb-10">
+          <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
+            Headers · Fraunces
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+            Muestrario de Encabezados
+          </h1>
+        </header>
+
+        <div className="rounded-2xl border border-charcoal/40 bg-warm-white p-6 text-left">
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">H1 · 900 · Mobile 36px / Desktop 54px · LH 1.2</span>
+            <h1 className="mt-1 text-espresso !text-left">Encabezado H1 Principal</h1>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">H2 · 900 · Mobile 32px / Desktop 48px · LH 1.2</span>
+            <h2 className="mt-1 text-espresso !text-left">Encabezado H2 de Sección</h2>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">H3 · 700 · Mobile 28px / Desktop 38px · LH 1.3</span>
+            <h3 className="mt-1 text-espresso !text-left">Encabezado H3 Subtítulo</h3>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">H4 · 700 · Mobile 24px / Desktop 28px · LH 1.3</span>
+            <h4 className="mt-1 text-espresso !text-left">Encabezado H4 Tarjeta</h4>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">H5 · 700 · Mobile 18px / Desktop 20px · LH 1.3</span>
+            <h5 className="mt-1 text-espresso !text-left">Encabezado H5 Menor</h5>
+          </div>
+
+          <div>
+            <span className="caption text-caramel font-medium !text-left">H6 · 400 · Mobile 16px / Desktop 18px · LH 1.3</span>
+            <h6 className="mt-1 text-espresso !text-left">Encabezado H6 Etiqueta</h6>
+          </div>
+        </div>
+      </section>
+
+      <section className='mx-auto max-w-7xl space-y-12 my-10 pb-6'>
+        <header className="mb-10">
+          <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
+            Textos · Plus Jakarta Sans
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+            Muestrario de Subtítulos y Cuerpo
+          </h1>
+        </header>
+
+        <div className="rounded-2xl border border-charcoal/40 bg-warm-white p-6 text-left">
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Subtitle Main · 700 · 18px (1.125rem) · LH 1.5</span>
+            <p className="mt-1 subtitle-main text-espresso !text-left">Subtítulo principal</p>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Subtitle 1 · 700 · 16px (1rem) · LH 1.5</span>
+            <p className="mt-1 subtitle-1 text-espresso !text-left">Subtítulo 1 · Sección</p>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Subtitle 2 · 600 · 16px (1rem) · LH 1.5</span>
+            <p className="mt-1 subtitle-2 text-espresso !text-left">Subtítulo 2 · Subsección</p>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Subtitle 3 · 600 · 14px (0.875rem) · LH 1.5</span>
+            <p className="mt-1 subtitle-3 text-espresso !text-left">Subtítulo 3 · Etiqueta de grupo</p>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Body 1 · 400 · 16px (1rem) · LH 1.5</span>
+            <p className="mt-1 body-1 text-espresso !text-left">Texto de cuerpo 1 para párrafos principales.</p>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Body 2 · 400 · 14px (0.875rem) · LH 1.5</span>
+            <p className="mt-1 body-2 text-espresso !text-left">Texto de cuerpo 2 para párrafos secundarios.</p>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Button · 600 · 16px (1rem) · LH 1.5</span>
+            <p className="mt-1 text-button text-espresso !text-left">Texto de botón</p>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Caption · 400 · 12px (0.75rem) · LH 1.5</span>
+            <p className="mt-1 caption text-espresso !text-left">Texto de leyenda o caption</p>
+          </div>
+
+          <div>
+            <span className="caption text-caramel font-medium !text-left">Overline · 500 · 12px (0.75rem) · LH 1.5 · Uppercase · LS 0.08em</span>
+            <p className="mt-1 overline text-espresso !text-left">Texto de overline</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  )
+}
