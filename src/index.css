@@ -1,0 +1,180 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+/* ESTILOS BASE - DESIGN SYSTEM */
+html {
+  font-size: 16px; /* 1rem = 16px */
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  background-color: var(--color-chalk-paper);
+  color: var(--color-obsidian-ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+}
+
+@theme {
+  /* FONT SIZES */
+  --text-size-subtitle-main: 1.125rem;
+  --text-size-subtitle-1: 1rem;
+  --text-size-subtitle-2: 1rem;
+  --text-size-subtitle-3: 0.875rem;
+  --text-size-body-1: 1rem;
+  --text-size-body-2: 0.875rem;
+  --text-size-caption: 0.75rem;
+  --text-size-overline: 0.75rem;
+
+  --color-espresso: #271C16; /* Café espresso */
+  --color-charcoal: #33302D; /* Carbón */
+  --color-taupe: #867565; /* Topo */
+  --color-greige: #D6CEC3; /* Beige grisáceo */
+  --color-linen: #F1EDE4; /* Lino */
+  --color-ivory: #F5F2EB; /* Marfil */
+  --color-caramel: #AD784E; /* Caramelo */
+  --color-warm-gray: #6F6D6C; /* Gris cálido */
+  --color-warm-white: #F7F6F4; /* Blanco cálido */
+}
+
+@utility subtitle-main {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-size-subtitle-main);
+  line-height: 1.5;
+}
+
+@utility subtitle-1 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--text-size-subtitle-1);
+  line-height: 1.5;
+}
+
+@utility subtitle-2 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-size-subtitle-2);
+  line-height: 1.5;
+}
+
+@utility subtitle-3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-size-subtitle-3);
+  line-height: 1.5;
+}
+
+@utility body-1 {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-size-body-1);
+  line-height: 1.5;
+}
+
+@utility body-2 {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-size-body-2);
+  line-height: 1.5;
+}
+
+@utility text-button {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--text-size-body-1);
+  line-height: 1.5;
+}
+
+@utility caption {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: var(--text-size-caption);
+  line-height: 1.5;
+}
+
+@utility overline {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: var(--text-size-overline);
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  line-height: 1.2;
+}
+
+/* H1: Mobile 2.25rem (36px) -> Desktop 3.375rem (54px) | Weight 600 | LH 1.2 */
+h1 {
+  font-size: 2.25rem;
+}
+
+/* H2: Mobile 2rem (32px) -> Desktop 3rem (48px) | Weight 600 | LH 1.2 */
+h2 {
+  font-size: 2rem;
+}
+
+/* H3: Mobile 1.75rem (28px) -> Desktop 2.375rem (38px) | Weight 600 | LH 1.5 */
+h3 {
+  font-size: 1.75rem;
+}
+
+/* H4: Mobile 1.5rem (24px) -> Desktop 1.75rem (28px) | Weight 700 | LH 1.5 */
+h4 {
+  font-size: 1.5rem;
+}
+
+/* H5: Mobile 1.125rem (18px) -> Desktop 1.25rem (20px) | Weight 700 | LH 1.5 */
+h5 {
+  font-size: 1.125rem;
+}
+
+/* H6: Mobile 1rem (16px) -> Desktop 1.125rem (18px) | Weight 400 | LH 1.3 */
+h6 {
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  h1 {
+    font-size: 3.375rem;
+  }
+
+  h2 {
+    font-size: 3rem;
+  }
+
+  h3 {
+    font-size: 2.375rem;
+  }
+
+  h4 {
+    font-size: 1.75rem;
+  }
+
+  h5 {
+    font-size: 1.25rem;
+  }
+
+  h6 {
+    font-size: 1.125rem;
+  }
+}
