@@ -3,7 +3,7 @@ import { DesignSystemPage } from './pages/design-system'
 
 function App() {
   return (
-    <Router>
+    <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <Routes>
         <Route path="/" element={<DesignSystemPage />} />
         <Route path="/design-system" element={<DesignSystemPage />} />
