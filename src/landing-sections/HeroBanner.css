@@ -2,7 +2,7 @@
 
 .hero-banner {
   @apply relative isolate flex;
-  @apply min-h-[max(680px,75vw)];
+  @apply min-h-[max(700px,75vw)];
   @apply overflow-hidden bg-linear-to-br from-[#f7eee5] to-[#f5ede2];
   @apply md:min-h-[max(790px,75vw)];
   @apply lg:min-h-[max(850px,75vw)];
