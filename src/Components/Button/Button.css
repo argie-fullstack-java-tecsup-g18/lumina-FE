@@ -1,0 +1,59 @@
+@reference "../../styles/global.css";
+
+.button {
+  @apply text-button inline-flex cursor-pointer items-center justify-center gap-2 rounded-xs px-5 py-2.5;
+  @apply transition-colors duration-200;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
+  @apply disabled:pointer-events-none disabled:opacity-50;
+}
+
+.button--primary {
+  @apply bg-espresso text-warm-white hover:bg-charcoal;
+}
+
+.button--secondary {
+  @apply bg-caramel text-warm-white hover:bg-taupe;
+}
+
+.button--outlined {
+  @apply border border-espresso bg-transparent text-espresso;
+  @apply hover:bg-charcoal hover:text-warm-white;
+}
+
+.button--outlined-caramel {
+  @apply border border-caramel bg-transparent text-caramel;
+  @apply hover:bg-greige;
+}
+
+.button--icon-only {
+  @apply size-11 p-0;
+}
+
+.button--outlined .button__icon {
+  @apply text-espresso;
+}
+
+.button--outlined:hover .button__icon {
+  @apply text-warm-white;
+}
+
+.button--outlined-caramel .button__icon {
+  @apply text-caramel;
+}
+
+.button__icon {
+  @apply inline-flex shrink-0 items-center justify-center;
+  @apply transition-transform duration-200 ease-out;
+}
+
+.button--icon-only:hover .button__icon {
+  @apply scale-115;
+}
+
+.button--icon-only:active .button__icon {
+  @apply scale-95;
+}
+
+.button__label {
+  @apply whitespace-nowrap;
+}
