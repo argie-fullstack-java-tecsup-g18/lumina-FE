@@ -1,12 +1,22 @@
+import { useState } from 'react'
+import { IconSearch } from '@tabler/icons-react'
+import { Button } from '../../Components/Button/Button'
 import { CardProduct } from '../../Components/CardProduct/CardProducts'
 import type { CardProductProps } from '../../Components/CardProduct/CardProducts'
+import { MarketingCard } from '../../Components/MarketingCard/MarketingCard'
+import luminaLogo from '../../assets/images/rebrand-lumina-logo.avif'
+import luminaJars from '../../assets/images/lumina-jars.avif'
+import { CatalogFilters } from './CatalogFilters'
+import { categories, jarTypes } from './filterOptions'
+import type { SortOption } from './filterOptions'
 import './Catalog.css'
 
 interface CatalogProduct extends CardProductProps {
   id: string
+  jarType: string
 }
 
-const products: CatalogProduct[] = [
+const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
   {
     id: 'serenidad',
     stock: 5,
@@ -132,7 +142,61 @@ const products: CatalogProduct[] = [
   },
 ]
 
+const products: CatalogProduct[] = baseProducts.map((product, index) => ({
+  ...product,
+  jarType: jarTypes[index % jarTypes.length],
+}))
+
+const getPrice = (price: CardProductProps['price']): number =>
+  typeof price === 'number' ? price : 0
+
 export const Catalog = () => {
+  const [activeCategories, setActiveCategories] = useState<string[]>([])
+  const [activeJarTypes, setActiveJarTypes] = useState<string[]>([])
+  const [sortBy, setSortBy] = useState<SortOption>('az')
+  const [searchQuery, setSearchQuery] = useState('')
+
+  const normalizedQuery = searchQuery.trim().toLowerCase()
+
+  const visibleProducts = products
+    .filter(
+      (product) =>
+        activeCategories.length === 0 ||
+        (product.category !== undefined &&
+          activeCategories.includes(product.category)),
+    )
+    .filter(
+      (product) =>
+        activeJarTypes.length === 0 ||
+        activeJarTypes.includes(product.jarType),
+    )
+    .filter((product) => {
+      if (normalizedQuery === '') return true
+      return [product.name, product.scent, product.category].some((value) =>
+        value?.toLowerCase().includes(normalizedQuery),
+      )
+    })
+
+  const sortedProducts = [...visibleProducts].sort((a, b) => {
+    switch (sortBy) {
+      case 'za':
+        return b.name.localeCompare(a.name, 'es')
+      case 'price_asc':
+        return getPrice(a.price) - getPrice(b.price)
+      case 'price_desc':
+        return getPrice(b.price) - getPrice(a.price)
+      default:
+        return a.name.localeCompare(b.name, 'es')
+    }
+  })
+
+  const handleClearFilters = () => {
+    setActiveCategories([])
+    setActiveJarTypes([])
+    setSortBy('az')
+    setSearchQuery('')
+  }
+
   return (
     <section id="coleccion" className="catalog">
       <div className="catalog__inner">
@@ -147,21 +211,78 @@ export const Catalog = () => {
           </p>
         </header>
 
-        <div className="catalog__grid">
-          {products.map((product) => (
-            <CardProduct
-              key={product.id}
-              image={product.image}
-              imageAlt={product.name}
-              name={product.name}
-              category={product.category}
-              scent={product.scent}
-              weight={product.weight}
-              stock={product.stock}
-              price={product.price}
-              tag={product.tag}
+        <div className="catalog__layout">
+          <aside className="catalog__sidebar" aria-label="Filtros del catálogo">
+            <CatalogFilters
+              categories={categories}
+              activeCategories={activeCategories}
+              onCategoriesChange={setActiveCategories}
+              activeJarTypes={activeJarTypes}
+              onJarTypesChange={setActiveJarTypes}
+              sortBy={sortBy}
+              onSortChange={setSortBy}
+              onClear={handleClearFilters}
             />
-          ))}
+
+            <MarketingCard
+              logo={
+                <img
+                  src={luminaLogo}
+                  alt="Lumina"
+                  className="marketing-card__logo-image"
+                />
+              }
+              title={
+                <>
+                  Compromiso
+                  <br />
+                  sostenible
+                </>
+              }
+              description="Nuestros frascos de vidrio son 100% reutilizables como macetas, porta objetos o lapiceros una vez terminada la cera."
+              image={luminaJars}
+              imageAlt="Frascos de vidrio reutilizados de Lumina"
+            />
+          </aside>
+
+          <div className="catalog__products">
+            <form
+              className="catalog__search"
+              role="search"
+              onSubmit={(event) => event.preventDefault()}
+            >
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+                placeholder="Buscar velas..."
+                aria-label="Buscar velas"
+                className="catalog__search-input"
+              />
+              <Button
+                type="submit"
+                icon={<IconSearch aria-hidden="true" />}
+                aria-label="Buscar"
+              />
+            </form>
+
+            <div className="catalog__grid">
+              {sortedProducts.map((product) => (
+                <CardProduct
+                  key={product.id}
+                  image={product.image}
+                  imageAlt={product.name}
+                  name={product.name}
+                  category={product.category}
+                  scent={product.scent}
+                  weight={product.weight}
+                  stock={product.stock}
+                  price={product.price}
+                  tag={product.tag}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
