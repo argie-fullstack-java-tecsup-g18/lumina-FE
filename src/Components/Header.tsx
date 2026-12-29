@@ -1,4 +1,4 @@
-import logo from '../assets/images/rebrand-lumina-logo.svg'
+import logo from '../assets/images/rebrand-lumina-logo.avif'
 
 const navLinks = [
   { href: '#descubre', label: 'Descubre' },
