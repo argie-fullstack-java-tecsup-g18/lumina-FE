@@ -7,9 +7,20 @@ import {
   IconSearch,
 } from '@tabler/icons-react'
 import { Button } from '../Components/Button/Button'
+import { Chip } from '../Components/Chip/Chip'
+
+const filters = [
+  'Todos',
+  'Descanso',
+  'Bienestar',
+  'Mindfulness',
+  'Amor propio',
+  'Intención',
+]
 
 export const DesignSystemPage: React.FC = () => {
   const [isLiked, setIsLiked] = useState(false)
+  const [activeFilter, setActiveFilter] = useState('Todos')
 
   return (
     <div className="space-y-6">
@@ -307,6 +318,63 @@ export const DesignSystemPage: React.FC = () => {
                 aria-pressed={isLiked}
                 onClick={() => setIsLiked((liked) => !liked)}
               />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className='mx-auto max-w-7xl space-y-12 my-10 pb-6'>
+        <header className="mb-10">
+          <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
+            Chips
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+            Muestrario de Chips
+          </h1>
+        </header>
+
+        <div className="rounded-2xl border border-charcoal/40 bg-warm-white p-6 text-left">
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Estados · Default y activo</span>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <Chip>Descanso</Chip>
+              <Chip active>Descanso</Chip>
+              <Chip disabled>Deshabilitado</Chip>
+            </div>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Tamaños · sm 12px / md 14px / lg 16px (regular)</span>
+            <div className="mt-3 flex flex-wrap items-center gap-6">
+              <div className="flex flex-wrap items-center gap-3">
+                <Chip size="sm">Descanso</Chip>
+                <Chip size="sm" active>Descanso</Chip>
+              </div>
+              <span className="h-6 w-px bg-charcoal/20" aria-hidden="true" />
+              <div className="flex flex-wrap items-center gap-3">
+                <Chip size="md">Descanso</Chip>
+                <Chip size="md" active>Descanso</Chip>
+              </div>
+              <span className="h-6 w-px bg-charcoal/20" aria-hidden="true" />
+              <div className="flex flex-wrap items-center gap-3">
+                <Chip size="lg">Descanso</Chip>
+                <Chip size="lg" active>Descanso</Chip>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <span className="caption text-caramel font-medium !text-left">Filtros · Selección interactiva</span>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              {filters.map((filter) => (
+                <Chip
+                  key={filter}
+                  active={activeFilter === filter}
+                  onClick={() => setActiveFilter(filter)}
+                >
+                  {filter}
+                </Chip>
+              ))}
             </div>
           </div>
         </div>
