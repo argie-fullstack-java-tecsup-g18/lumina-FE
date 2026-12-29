@@ -22,8 +22,8 @@
 }
 
 .hero-banner__logo {
-  @apply mx-auto -z-20 order-2 block w-[52%] pl-6 object-contain;
-  @apply w-[90%];
+  @apply mx-auto -z-20 order-2 block w-[52%] object-contain;
+  @apply w-[80%];
   @apply md:order-1 md:w-[85%] md:pl-0;
   @apply xl:w-[85%];
   @apply 2xl:w-[70%];
