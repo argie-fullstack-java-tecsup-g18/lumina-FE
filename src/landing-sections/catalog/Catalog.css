@@ -1,0 +1,33 @@
+@reference "../../styles/global.css";
+
+.catalog {
+  @apply bg-ivory py-20;
+  @apply px-6 xl:px-24;
+}
+
+.catalog__inner {
+  @apply mx-auto flex w-full max-w-7xl flex-col gap-12;
+}
+
+.catalog__header {
+  @apply flex max-w-2xl flex-col items-start gap-3 text-left;
+}
+
+.catalog__overline {
+  @apply overline text-caramel;
+}
+
+.catalog__title {
+  @apply text-espresso;
+}
+
+.catalog__text {
+  @apply body-1 text-charcoal;
+}
+
+.catalog__grid {
+  @apply grid grid-cols-1 gap-6;
+  @apply sm:grid-cols-2;
+  @apply lg:grid-cols-3;
+  @apply xl:grid-cols-4;
+}
