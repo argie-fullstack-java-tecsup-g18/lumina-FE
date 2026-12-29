@@ -1,6 +1,16 @@
-import React from 'react'
+import React, { useState } from 'react'
+import {
+  IconArrowRight,
+  IconHeart,
+  IconHeartFilled,
+  IconPlus,
+  IconSearch,
+} from '@tabler/icons-react'
+import { Button } from '../Components/Button/Button'
 
 export const DesignSystemPage: React.FC = () => {
+  const [isLiked, setIsLiked] = useState(false)
+
   return (
     <div className="space-y-6">
 
@@ -152,6 +162,152 @@ export const DesignSystemPage: React.FC = () => {
           <div>
             <span className="caption text-caramel font-medium !text-left">Overline · 500 · 12px (0.75rem) · LH 1.5 · Uppercase · LS 0.08em</span>
             <p className="mt-1 overline text-espresso !text-left">Texto de overline</p>
+          </div>
+        </div>
+      </section>
+
+      <section className='mx-auto max-w-7xl space-y-12 my-10 pb-6'>
+        <header className="mb-10">
+          <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
+            Botones
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+            Muestrario de Botones
+          </h1>
+        </header>
+
+        <div className="rounded-2xl border border-charcoal/40 bg-warm-white p-6 text-left">
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Primary · Espresso · rounded-xs</span>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <Button>Botón primario</Button>
+              <Button icon={<IconPlus aria-hidden="true" />}>
+                Agregar
+              </Button>
+              <Button
+                icon={<IconArrowRight aria-hidden="true" />}
+                iconPosition="right"
+              >
+                Continuar
+              </Button>
+              <Button disabled>Deshabilitado</Button>
+            </div>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Secondary · Caramel · rounded-xs</span>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <Button variant="secondary">Botón secundario</Button>
+              <Button
+                variant="secondary"
+                icon={<IconHeartFilled aria-hidden="true" />}
+              >
+                Favorito
+              </Button>
+              <Button
+                variant="secondary"
+                icon={<IconArrowRight aria-hidden="true" />}
+                iconPosition="right"
+              >
+                Ver colección
+              </Button>
+              <Button variant="secondary" disabled>Deshabilitado</Button>
+            </div>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Outlined · Espresso · rounded-xs</span>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <Button variant="outlined">Botón outlined</Button>
+              <Button
+                variant="outlined"
+                icon={<IconHeartFilled aria-hidden="true" />}
+              >
+                Favorito
+              </Button>
+              <Button
+                variant="outlined"
+                icon={<IconArrowRight aria-hidden="true" />}
+                iconPosition="right"
+              >
+                Ver colección
+              </Button>
+              <Button variant="outlined" disabled>Deshabilitado</Button>
+            </div>
+          </div>
+
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">Outlined · Caramel · rounded-xs</span>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <Button variant="outlined-caramel">Botón outlined</Button>
+              <Button
+                variant="outlined-caramel"
+                icon={<IconHeartFilled aria-hidden="true" />}
+              >
+                Favorito
+              </Button>
+              <Button
+                variant="outlined-caramel"
+                icon={<IconArrowRight aria-hidden="true" />}
+                iconPosition="right"
+              >
+                Ver colección
+              </Button>
+              <Button variant="outlined-caramel" disabled>Deshabilitado</Button>
+            </div>
+          </div>
+
+          <div>
+            <span className="caption text-caramel font-medium !text-left">Solo icono · Primary, Secondary y Outlined</span>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <Button
+                icon={<IconPlus aria-hidden="true" />}
+                aria-label="Agregar"
+              />
+              <Button
+                variant="secondary"
+                icon={<IconHeartFilled aria-hidden="true" />}
+                aria-label="Favorito"
+              />
+              <Button
+                variant="outlined"
+                icon={<IconSearch aria-hidden="true" />}
+                aria-label="Buscar"
+              />
+              <Button
+                variant="outlined"
+                icon={<IconHeart aria-hidden="true" />}
+                aria-label="Favorito"
+              />
+              <Button
+                variant="outlined-caramel"
+                icon={<IconHeartFilled aria-hidden="true" />}
+                aria-label="Favorito"
+              />
+              <Button
+                variant="outlined-caramel"
+                icon={<IconHeart aria-hidden="true" />}
+                aria-label="Favorito"
+              />
+              <Button
+                icon={<IconSearch aria-hidden="true" />}
+                aria-label="Buscar"
+                disabled
+              />
+              <Button
+                variant={isLiked ? 'outlined-caramel' : 'outlined'}
+                icon={
+                  isLiked ? (
+                    <IconHeartFilled aria-hidden="true" />
+                  ) : (
+                    <IconHeart aria-hidden="true" />
+                  )
+                }
+                aria-label={isLiked ? 'Quitar de favoritos' : 'Agregar a favoritos'}
+                aria-pressed={isLiked}
+                onClick={() => setIsLiked((liked) => !liked)}
+              />
+            </div>
           </div>
         </div>
       </section>
