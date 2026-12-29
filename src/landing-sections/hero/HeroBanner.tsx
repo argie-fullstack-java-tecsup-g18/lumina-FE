@@ -2,6 +2,7 @@ import './HeroBanner.css'
 import heroBackground from '../../assets/images/hero-banner.avif'
 import heroLogo from '../../assets/images/rebrand-lumina-logo.avif'
 import { Header } from '../../Components/Header'
+import { Button } from '../../Components/Button/Button'
 
 // OJO NO BORRAR!!!
 // const getRandomHeroImage = () => {
@@ -35,9 +36,14 @@ export const HeroBanner = () => {
             Velas aromáticas artesanales  para tu bienestar.
           </p>
           <div className="hero-banner__actions">
-            <a href="#descubre" className="hero-banner__cta">
+            <Button
+              variant="primary"
+              onClick={() => {
+                window.location.hash = 'descubre'
+              }}
+            >
               Descubre más
-            </a>
+            </Button>
           </div>
         </div>
       </div>

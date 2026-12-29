@@ -63,7 +63,3 @@
 .hero-banner__actions {
   @apply flex flex-wrap gap-4;
 }
-
-.hero-banner__cta {
-  @apply text-button rounded bg-caramel px-6 py-3 text-warm-white transition-colors hover:bg-taupe;
-}
