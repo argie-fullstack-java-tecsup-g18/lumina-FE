@@ -1,0 +1,83 @@
+@reference "../../styles/global.css";
+
+.card-product {
+  @apply flex h-full max-h-[450px] flex-col overflow-hidden;
+  @apply rounded-xs bg-warm-white;
+  @apply shadow-[0px_0px_6px_0px_rgba(115,115,115,0.5)];
+  /* box-shadow: 0px 0px 6px 0px rgba(115, 115, 115, 0.5); */
+  @apply transition-shadow duration-200 hover:shadow-lg;
+}
+
+.card-product__media {
+  @apply relative h-56 w-full shrink-0 overflow-hidden bg-linen;
+}
+
+.card-product__image {
+  @apply h-full w-full object-cover;
+  @apply transition-transform duration-300 group-hover:scale-105;
+}
+
+.card-product__tag {
+  @apply overline absolute top-4 left-4 rounded bg-espresso px-3 py-1 text-warm-white;
+}
+
+.card-product__content {
+  @apply flex flex-1 flex-col gap-2.5 p-5;
+}
+
+.card-product__info {
+  @apply flex flex-col gap-1;
+}
+
+.card-product__header {
+  @apply flex items-start justify-between gap-2;
+}
+
+.card-product__name {
+  @apply min-w-0 flex-1 text-espresso font-semibold;
+}
+
+.card-product__category {
+  @apply caption shrink-0 text-right text-warm-gray font-semibold;
+}
+
+.card-product__details {
+  @apply flex items-center justify-between gap-2;
+}
+
+.card-product__scent {
+  @apply body-2 flex min-w-0 items-center gap-2 text-warm-gray;
+}
+
+.card-product__scent-icon {
+  @apply shrink-0 text-lg;
+}
+
+.card-product__weight {
+  @apply body-2 shrink-0 text-warm-gray;
+}
+
+.card-product__stock {
+  @apply flex items-center justify-between gap-2;
+}
+
+.card-product__stock-count {
+  @apply body-2 text-charcoal;
+}
+
+.card-product__stock-alert {
+  @apply body-2 text-caramel font-bold;
+}
+
+.card-product__footer {
+  @apply mt-auto flex items-center justify-between gap-4;
+}
+
+.card-product__price {
+  font-family: var(--font-display);
+  @apply text-espresso text-2xl;
+}
+
+.card-product__actions {
+  @apply flex items-center gap-2;
+}
