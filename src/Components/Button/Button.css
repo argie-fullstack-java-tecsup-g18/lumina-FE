@@ -29,6 +29,10 @@
   @apply size-11 p-0;
 }
 
+.button--with-label {
+  min-width: 12.5rem; /* 200px */
+}
+
 .button--outlined .button__icon {
   @apply text-espresso;
 }

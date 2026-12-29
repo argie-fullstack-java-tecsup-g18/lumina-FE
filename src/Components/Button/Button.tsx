@@ -24,12 +24,14 @@ export const Button = ({
   ...props
 }: ButtonProps) => {
   const hasLabel = children !== undefined && children !== null && children !== ''
-  const isIconOnly = Boolean(icon) && !hasLabel
+  const hasIcon = Boolean(icon)
+  const isIconOnly = hasIcon && !hasLabel
 
   const classes = [
     'button',
     `button--${variant}`,
     isIconOnly && 'button--icon-only',
+    hasLabel && 'button--with-label',
     className,
   ]
     .filter(Boolean)
