@@ -94,11 +94,11 @@ h6 {
   line-height: 1.5;
 }
 
-@utility text-button { /* 1rem (16px) */
+@utility text-button { /* 14px y md:16px */
   font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: var(--text-size-body-1);
+  font-weight: 500;
   line-height: 1.5;
+  @apply text-xs md:text-base;
 }
 
 @utility caption { /* 0.75rem (12px) */
