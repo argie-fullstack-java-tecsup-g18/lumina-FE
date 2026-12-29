@@ -1,8 +1,7 @@
 import logo from '../assets/images/rebrand-lumina-logo.avif'
 
 const navLinks = [
-  { href: '#descubre', label: 'Descubre' },
-  { href: '#coleccion', label: 'Colección' },
+  { href: '#catalogo', label: 'Catálogo' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#contacto', label: 'Contacto' },
 ]

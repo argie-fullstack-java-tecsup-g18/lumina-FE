@@ -42,7 +42,7 @@ export const HeroBanner = () => {
                 window.location.hash = 'descubre'
               }}
             >
-              Descubre más
+              Explorar catálogo
             </Button>
           </div>
         </div>
