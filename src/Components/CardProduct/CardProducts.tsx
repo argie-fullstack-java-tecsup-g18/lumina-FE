@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconHeart, IconHeartFilled, IconShoppingCart, IconShoppingCartFilled } from '@tabler/icons-react'
+import { IconHeart, IconHeartFilled, IconShoppingCartFilled } from '@tabler/icons-react'
 import { Button } from '../Button/Button'
 import './CardProduct.css'
 
