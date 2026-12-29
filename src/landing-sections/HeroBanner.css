@@ -1,0 +1,69 @@
+@reference "../styles/global.css";
+
+.hero-banner {
+  @apply relative isolate flex;
+  @apply min-h-[max(680px,75vw)];
+  @apply overflow-hidden bg-linear-to-br from-[#f7eee5] to-[#f5ede2];
+  @apply md:min-h-[max(790px,75vw)];
+  @apply lg:min-h-[max(850px,75vw)];
+  @apply xl:min-h-[max(930px,60vw)];
+  @apply 2xl:min-h-[max(98vh,54.1vw)];
+}
+
+.hero-banner__group {
+  @apply absolute inset-x-0 flex flex-col items-start gap-y-10;
+  @apply bottom-56;
+  @apply sm:bottom-48;
+  @apply md:bottom-36;
+  @apply lg:bottom-44;
+  @apply xl:bottom-[184px] xl:gap-y-14;
+  @apply min-[1400px]:bottom-44;
+  @apply min-[1700px]:bottom-36;
+}
+
+.hero-banner__logo {
+  @apply mx-auto -z-20 order-2 block w-[52%] pl-6 object-contain;
+  @apply w-[90%];
+  @apply md:order-1 md:w-[85%] md:pl-0;
+  @apply xl:w-[85%];
+  @apply 2xl:w-[70%];
+  @apply min-[1700px]:w-[76%]
+}
+
+.hero-banner__background {
+  @apply absolute -z-10 h-auto w-full object-cover;
+  @apply h-[600px] -bottom-44;
+  @apply md:h-auto md:object-contain;
+  @apply lg:-bottom-48;
+  @apply xl:-bottom-96;
+  @apply 2xl:-bottom-[450px];
+  @apply min-[1700px]:-bottom-[500px]
+}
+
+.hero-banner__content {
+  @apply order-1 flex w-full max-w-full flex-col items-start justify-center gap-y-6 text-left;
+  @apply px-8;
+  @apply sm:max-w-[530px];
+  @apply md:max-w-full md:order-2 md:pr-0 md:pl-14 md:w-[390px];
+  @apply lg:w-[450px] lg:pl-20;
+  @apply xl:w-[500px] xl:pl-24;
+  @apply 2xl:pl-60 2xl:w-[620px];
+  @apply min-[1700px]:pl-52;
+
+}
+
+.hero-banner__title {
+  @apply text-espresso font-semibold;
+}
+
+.hero-banner__text {
+  @apply body-1 text-espresso;
+}
+
+.hero-banner__actions {
+  @apply flex flex-wrap gap-4;
+}
+
+.hero-banner__cta {
+  @apply text-button rounded bg-caramel px-6 py-3 text-warm-white transition-colors hover:bg-taupe;
+}
