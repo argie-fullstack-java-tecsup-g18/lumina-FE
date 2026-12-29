@@ -1,7 +1,7 @@
 import './HeroBanner.css'
-import heroBackground from '../assets/images/hero-banner.avif'
-import heroLogo from '../assets/images/rebrand-lumina-logo.avif'
-import { Header } from '../Components/Header'
+import heroBackground from '../../assets/images/hero-banner.avif'
+import heroLogo from '../../assets/images/rebrand-lumina-logo.avif'
+import { Header } from '../../Components/Header'
 
 // OJO NO BORRAR!!!
 // const getRandomHeroImage = () => {

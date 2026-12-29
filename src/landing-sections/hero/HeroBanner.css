@@ -1,4 +1,4 @@
-@reference "../styles/global.css";
+@reference "../../styles/global.css";
 
 .hero-banner {
   @apply relative isolate flex;
