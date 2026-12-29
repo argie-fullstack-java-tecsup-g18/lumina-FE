@@ -1,0 +1,60 @@
+@reference "../../styles/global.css";
+
+.marketing-card {
+  @apply flex min-h-[530px] max-h-[530px] flex-col overflow-hidden rounded-xs text-center;
+  background: linear-gradient(90deg, #efddc7 0%, #edd7c0 63%, #e1c7ae 100%);
+}
+
+.marketing-card__content {
+  @apply flex flex-col items-center gap-6 px-7 pt-8;
+}
+
+.marketing-card__logo {
+  @apply flex items-center justify-center;
+}
+
+.marketing-card__logo-image {
+  @apply h-5 w-auto object-contain;
+}
+
+.marketing-card__title {
+  @apply text-espresso;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.marketing-card__text {
+  @apply body-2 text-left text-charcoal;
+}
+
+.marketing-card__image {
+  @apply -mt-6 block h-auto w-full object-contain;
+}
+
+@media (min-width: 600px) and (max-width: 1023px) {
+  .marketing-card {
+    @apply relative min-h-[400px] max-h-[400px] justify-start;
+  }
+
+  .marketing-card__image {
+    @apply -mt-[290px] opacity-35;
+  }
+
+  .marketing-card__content {
+    @apply pt-14 z-10;
+  }
+
+  .marketing-card__logo-image {
+    @apply h-8;
+  }
+
+  .marketing-card__title {
+    @apply text-4xl;
+  }
+
+  .marketing-card__text {
+    @apply text-lg text-center;
+  }
+}
