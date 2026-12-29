@@ -1,0 +1,29 @@
+@reference "../../styles/global.css";
+
+.chip {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full;
+  @apply bg-greige px-4 py-1.5 text-espresso;
+  @apply transition-colors duration-200;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
+  @apply disabled:pointer-events-none disabled:opacity-50;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.chip--sm {
+  @apply px-3 py-1;
+  font-size: var(--text-size-caption);
+}
+
+.chip--md {
+  font-size: var(--text-size-body-2);
+}
+
+.chip--lg {
+  font-size: var(--text-size-body-1);
+}
+
+.chip--active {
+  @apply bg-taupe text-warm-white;
+}
