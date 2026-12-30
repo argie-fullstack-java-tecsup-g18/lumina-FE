@@ -39,7 +39,7 @@ export const HeroBanner = () => {
             <Button
               variant="primary"
               onClick={() => {
-                window.location.hash = 'descubre'
+                window.location.hash = 'catalog'
               }}
             >
               Explorar catálogo

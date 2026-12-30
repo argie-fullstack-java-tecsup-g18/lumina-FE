@@ -213,7 +213,7 @@ useEffect(() => {
   }
 
   return (
-    <section id="coleccion" className="catalog">
+    <section id="catalog" className="catalog">
       <div className="catalog__inner">
         <header className="catalog__header">
           <div className="flex flex-col gap-3 max-w-2xl text-left">
