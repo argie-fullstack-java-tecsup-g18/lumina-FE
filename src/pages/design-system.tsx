@@ -88,32 +88,32 @@ export const DesignSystemPage: React.FC = () => {
 
         <div className="rounded-2xl border border-charcoal/40 bg-warm-white p-6 text-left">
           <div className="border-b border-charcoal/40 pb-5">
-            <span className="caption text-caramel font-medium !text-left">H1 · 900 · Mobile 36px / Desktop 54px · LH 1.2</span>
+            <span className="caption text-caramel font-medium !text-left">H1 · 900 · Mobile 36px / Tablet 768px 46px / Desktop 54px · LH 1.2</span>
             <h1 className="mt-1 text-espresso !text-left">Encabezado H1 Principal</h1>
           </div>
 
           <div className="border-b border-charcoal/40 pb-5">
-            <span className="caption text-caramel font-medium !text-left">H2 · 900 · Mobile 32px / Desktop 48px · LH 1.2</span>
+            <span className="caption text-caramel font-medium !text-left">H2 · 900 · Mobile 32px / Tablet 768px 40px / Desktop 48px · LH 1.2</span>
             <h2 className="mt-1 text-espresso !text-left">Encabezado H2 de Sección</h2>
           </div>
 
           <div className="border-b border-charcoal/40 pb-5">
-            <span className="caption text-caramel font-medium !text-left">H3 · 700 · Mobile 28px / Desktop 38px · LH 1.3</span>
+            <span className="caption text-caramel font-medium !text-left">H3 · 700 · Mobile 28px / Tablet 768px 34px / Desktop 38px · LH 1.3</span>
             <h3 className="mt-1 text-espresso !text-left">Encabezado H3 Subtítulo</h3>
           </div>
 
           <div className="border-b border-charcoal/40 pb-5">
-            <span className="caption text-caramel font-medium !text-left">H4 · 700 · Mobile 24px / Desktop 28px · LH 1.3</span>
+            <span className="caption text-caramel font-medium !text-left">H4 · 700 · Mobile 24px / Tablet 768px 26px / Desktop 28px · LH 1.3</span>
             <h4 className="mt-1 text-espresso !text-left">Encabezado H4 Tarjeta</h4>
           </div>
 
           <div className="border-b border-charcoal/40 pb-5">
-            <span className="caption text-caramel font-medium !text-left">H5 · 700 · Mobile 18px / Desktop 20px · LH 1.3</span>
+            <span className="caption text-caramel font-medium !text-left">H5 · 700 · Mobile 18px / Tablet 768px 19px / Desktop 20px · LH 1.3</span>
             <h5 className="mt-1 text-espresso !text-left">Encabezado H5 Menor</h5>
           </div>
 
           <div>
-            <span className="caption text-caramel font-medium !text-left">H6 · 400 · Mobile 16px / Desktop 18px · LH 1.3</span>
+            <span className="caption text-caramel font-medium !text-left">H6 · 400 · Mobile 16px / Tablet 768px 17px / Desktop 18px · LH 1.3</span>
             <h6 className="mt-1 text-espresso !text-left">Encabezado H6 Etiqueta</h6>
           </div>
         </div>
