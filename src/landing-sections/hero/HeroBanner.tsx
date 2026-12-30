@@ -1,7 +1,7 @@
 import './HeroBanner.css'
 import heroBackground from '../../assets/images/hero-banner.avif'
 import heroLogo from '../../assets/images/rebrand-lumina-logo.avif'
-import { Header } from '../../Components/Header'
+import { Header } from '../../Components/Header/Header'
 import { Button } from '../../Components/Button/Button'
 
 // OJO NO BORRAR!!!
@@ -13,7 +13,7 @@ import { Button } from '../../Components/Button/Button'
 export const HeroBanner = () => {
   return (
     <section className="hero-banner">
-      <Header />
+      <Header absolute />
 
       <img
         src={heroBackground}
