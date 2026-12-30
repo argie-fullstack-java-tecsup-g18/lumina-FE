@@ -1,12 +1,12 @@
 @reference "../../styles/global.css";
 
 .catalog-filters {
-  @apply flex h-fit flex-col gap-8 rounded-xs border border-charcoal/10 bg-warm-white;
-  @apply p-7;
+  @apply flex h-fit flex-col gap-6 rounded-xs border border-charcoal/10 bg-warm-white;
+  @apply p-6;
 }
 
 .catalog-filters__group {
-  @apply flex flex-col gap-4;
+  @apply flex flex-col gap-6;
 }
 
 .catalog-filters__title {

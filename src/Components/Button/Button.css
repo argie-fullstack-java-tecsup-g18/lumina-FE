@@ -8,7 +8,7 @@
 }
 
 .button--primary {
-  @apply bg-espresso text-warm-white hover:bg-charcoal;
+  @apply bg-espresso text-warm-white hover:bg-charcoal/95;
 }
 
 .button--secondary {
@@ -22,7 +22,7 @@
 
 .button--outlined-caramel {
   @apply border border-caramel bg-transparent text-caramel;
-  @apply hover:bg-greige;
+  @apply hover:bg-greige/90;
 }
 
 .button--icon-only {

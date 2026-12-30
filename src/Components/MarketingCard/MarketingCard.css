@@ -55,6 +55,6 @@
   }
 
   .marketing-card__text {
-    @apply text-lg text-center;
+    @apply text-lg text-center font-medium;
   }
 }

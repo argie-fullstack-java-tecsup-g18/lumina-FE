@@ -98,7 +98,7 @@ h6 {
   font-family: var(--font-sans);
   font-weight: 500;
   line-height: 1.5;
-  @apply text-xs md:text-base;
+  @apply text-sm md:text-base;
 }
 
 @utility caption { /* 0.75rem (12px) */
