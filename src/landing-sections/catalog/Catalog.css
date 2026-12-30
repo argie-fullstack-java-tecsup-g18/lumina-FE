@@ -32,7 +32,7 @@
 }
 
 .catalog__sidebar {
-  @apply flex flex-col-reverse lg:flex-col gap-6;
+  @apply flex flex-col gap-6;
 }
 
 .catalog__products {
@@ -50,7 +50,7 @@
 }
 
 .catalog__search-actions {
-  @apply flex items-center gap-3 w-full;
+  @apply flex items-center gap-1 w-full;
   @apply min-w-0;
 }
 

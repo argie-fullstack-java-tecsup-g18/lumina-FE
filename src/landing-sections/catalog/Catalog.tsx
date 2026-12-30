@@ -184,17 +184,17 @@ export const Catalog = () => {
     sortBy === 'none'
       ? [...visibleProducts]
       : [...visibleProducts].sort((a, b) => {
-          switch (sortBy) {
-            case 'za':
-              return b.name.localeCompare(a.name, 'es')
-            case 'price_asc':
-              return getPrice(a.price) - getPrice(b.price)
-            case 'price_desc':
-              return getPrice(b.price) - getPrice(a.price)
-            default:
-              return a.name.localeCompare(b.name, 'es')
-          }
-        })
+        switch (sortBy) {
+          case 'za':
+            return b.name.localeCompare(a.name, 'es')
+          case 'price_asc':
+            return getPrice(a.price) - getPrice(b.price)
+          case 'price_desc':
+            return getPrice(b.price) - getPrice(a.price)
+          default:
+            return a.name.localeCompare(b.name, 'es')
+        }
+      })
 
   const handleClearFilters = () => {
     setActiveCategories([])
@@ -229,6 +229,7 @@ export const Catalog = () => {
             />
 
             <MarketingCard
+            className="!hidden lg:!flex"
               logo={
                 <img
                   src={luminaLogo}
@@ -314,6 +315,27 @@ export const Catalog = () => {
               )}
             </div>
           </div>
+
+          <MarketingCard
+            className="lg:!hidden"
+            logo={
+              <img
+                src={luminaLogo}
+                alt="Lumina"
+                className="marketing-card__logo-image"
+              />
+            }
+            title={
+              <>
+                Compromiso
+                <br />
+                sostenible
+              </>
+            }
+            description="Nuestros frascos de vidrio son 100% reutilizables como macetas, porta objetos o lapiceros una vez terminada la cera."
+            image={luminaJars}
+            imageAlt="Frascos de vidrio reutilizados de Lumina"
+          />
         </div>
       </div>
     </section>
