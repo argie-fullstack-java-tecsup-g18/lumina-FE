@@ -5,20 +5,23 @@
 }
 
 .textfield__input {
-  @apply body-1 h-12 w-full appearance-none rounded border border-warm-gray/60 bg-transparent px-3.5 text-espresso transition-colors;
+  @apply body-1 h-12 w-full px-3.5 appearance-none text-espresso;
+  @apply rounded border border-caramel bg-transparent transition-colors;
   @apply hover:border-espresso;
   @apply focus:border-caramel focus:outline-none focus:ring-1 focus:ring-caramel;
 }
 
 .textfield__label {
-  @apply pointer-events-none absolute left-3 top-1/2 origin-left -translate-y-1/2 bg-ivory px-1 text-base text-warm-gray transition-all duration-150;
+  @apply pointer-events-none absolute left-3 top-1/2 origin-left -translate-y-1/2;
+  @apply bg-ivory px-1 text-base text-warm-gray transition-all duration-150;
   @apply peer-focus:top-0 peer-focus:scale-75 peer-focus:text-caramel;
   @apply peer-[:not(:placeholder-shown)]:top-0 peer-[:not(:placeholder-shown)]:scale-75;
 }
 
 .textfield__clear {
   @apply absolute right-3 top-1/2 -translate-y-1/2 shrink-0;
-  @apply text-warm-gray/60 hover:text-caramel focus-visible:text-caramel;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
+  @apply text-caramel hover:text-espresso focus-visible:text-caramel;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2;
+  @apply focus-visible:outline-caramel;
   @apply p-0 bg-transparent border-none cursor-pointer;
 }

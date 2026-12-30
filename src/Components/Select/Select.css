@@ -6,7 +6,7 @@
 }
 
 .select__select {
-  @apply body-1 h-12 w-full cursor-pointer appearance-none rounded border border-warm-gray/60 bg-transparent px-3.5 pr-10 text-espresso transition-colors;
+  @apply body-1 h-12 w-full cursor-pointer appearance-none rounded border border-caramel bg-transparent px-3.5 pr-10 text-espresso transition-colors;
   @apply hover:border-espresso;
   @apply focus:border-caramel focus:outline-none focus:ring-1 focus:ring-caramel;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%23594a42'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
@@ -16,6 +16,7 @@
 }
 
 .select__label {
-  @apply pointer-events-none absolute left-3 top-0 origin-left -translate-y-1/2 scale-75 bg-ivory px-1 text-base text-warm-gray transition-colors duration-150;
+  @apply pointer-events-none absolute left-3 top-0 origin-left -translate-y-1/2 scale-75;
+  @apply bg-ivory px-1 text-base text-warm-gray transition-colors duration-150;
   @apply peer-focus:text-caramel;
 }
