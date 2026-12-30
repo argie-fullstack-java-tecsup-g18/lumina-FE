@@ -1,0 +1,32 @@
+@reference "../../styles/global.css";
+
+.header {
+  @apply flex items-center justify-between px-6 py-6;
+  @apply md:px-24;
+}
+
+.header--absolute {
+  @apply absolute inset-x-0 top-0 z-10;
+}
+
+.header__logo-link {
+  @apply block;
+}
+
+.header__logo-img {
+  @apply h-8 w-auto object-contain;
+}
+
+.header__nav {
+  @apply hidden items-center gap-8;
+  @apply md:flex;
+}
+
+.header__link {
+  @apply text-base font-medium transition-colors;
+  color: var(--color-espresso);
+}
+
+.header__link:hover {
+  color: var(--color-caramel);
+}
