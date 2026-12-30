@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { IconSearch } from '@tabler/icons-react'
 import { Button } from '../../Components/Button/Button'
+import { Select } from '../../Components/Select/Select'
+import { TextField } from '../../Components/TextField/TextField'
 import { CardProduct } from '../../Components/CardProduct/CardProducts'
 import type { CardProductProps } from '../../Components/CardProduct/CardProducts'
+import { EmptyCatalog } from '../../Components/EmptyCatalog/EmptyCatalog'
 import { MarketingCard } from '../../Components/MarketingCard/MarketingCard'
 import luminaLogo from '../../assets/images/rebrand-lumina-logo.avif'
 import luminaJars from '../../assets/images/lumina-jars.avif'
 import { CatalogFilters } from './CatalogFilters'
-import { categories, jarTypes } from './filterOptions'
+import { categories, jarTypes, sortOptions } from './filterOptions'
 import type { SortOption } from './filterOptions'
 import './Catalog.css'
 
@@ -153,7 +156,7 @@ const getPrice = (price: CardProductProps['price']): number =>
 export const Catalog = () => {
   const [activeCategories, setActiveCategories] = useState<string[]>([])
   const [activeJarTypes, setActiveJarTypes] = useState<string[]>([])
-  const [sortBy, setSortBy] = useState<SortOption>('az')
+  const [sortBy, setSortBy] = useState<SortOption>('none')
   const [searchQuery, setSearchQuery] = useState('')
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
@@ -177,23 +180,26 @@ export const Catalog = () => {
       )
     })
 
-  const sortedProducts = [...visibleProducts].sort((a, b) => {
-    switch (sortBy) {
-      case 'za':
-        return b.name.localeCompare(a.name, 'es')
-      case 'price_asc':
-        return getPrice(a.price) - getPrice(b.price)
-      case 'price_desc':
-        return getPrice(b.price) - getPrice(a.price)
-      default:
-        return a.name.localeCompare(b.name, 'es')
-    }
-  })
+  const sortedProducts =
+    sortBy === 'none'
+      ? [...visibleProducts]
+      : [...visibleProducts].sort((a, b) => {
+          switch (sortBy) {
+            case 'za':
+              return b.name.localeCompare(a.name, 'es')
+            case 'price_asc':
+              return getPrice(a.price) - getPrice(b.price)
+            case 'price_desc':
+              return getPrice(b.price) - getPrice(a.price)
+            default:
+              return a.name.localeCompare(b.name, 'es')
+          }
+        })
 
   const handleClearFilters = () => {
     setActiveCategories([])
     setActiveJarTypes([])
-    setSortBy('az')
+    setSortBy('none')
     setSearchQuery('')
   }
 
@@ -219,8 +225,6 @@ export const Catalog = () => {
               onCategoriesChange={setActiveCategories}
               activeJarTypes={activeJarTypes}
               onJarTypesChange={setActiveJarTypes}
-              sortBy={sortBy}
-              onSortChange={setSortBy}
               onClear={handleClearFilters}
             />
 
@@ -251,36 +255,62 @@ export const Catalog = () => {
               role="search"
               onSubmit={(event) => event.preventDefault()}
             >
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                placeholder="Buscar velas..."
-                aria-label="Buscar velas"
-                className="catalog__search-input"
-              />
-              <Button
-                type="submit"
-                icon={<IconSearch aria-hidden="true" />}
-                aria-label="Buscar"
-              />
+              <Select
+                id="catalog-sort"
+                label="Ordenar por"
+                value={sortBy}
+                onChange={(event) =>
+                  setSortBy(event.target.value as SortOption)
+                }
+                className="catalog__field--select"
+              >
+                {sortOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </Select>
+
+              <div className="catalog__search-actions">
+                <TextField
+                  id="catalog-search-input"
+                  type="search"
+                  label="Buscar velas..."
+                  placeholder=" "
+                  value={searchQuery}
+                  onChange={(event) => setSearchQuery(event.target.value)}
+                  aria-label="Buscar velas"
+                  className="catalog__field--search"
+                />
+
+                <Button
+                  type="submit"
+                  icon={<IconSearch aria-hidden="true" />}
+                  aria-label="Buscar"
+                  className="catalog__search-btn"
+                />
+              </div>
             </form>
 
             <div className="catalog__grid">
-              {sortedProducts.map((product) => (
-                <CardProduct
-                  key={product.id}
-                  image={product.image}
-                  imageAlt={product.name}
-                  name={product.name}
-                  category={product.category}
-                  scent={product.scent}
-                  weight={product.weight}
-                  stock={product.stock}
-                  price={product.price}
-                  tag={product.tag}
-                />
-              ))}
+              {sortedProducts.length === 0 ? (
+                <EmptyCatalog onReset={handleClearFilters} />
+              ) : (
+                sortedProducts.map((product) => (
+                  <CardProduct
+                    key={product.id}
+                    image={product.image}
+                    imageAlt={product.name}
+                    name={product.name}
+                    category={product.category}
+                    scent={product.scent}
+                    weight={product.weight}
+                    stock={product.stock}
+                    price={product.price}
+                    tag={product.tag}
+                  />
+                ))
+              )}
             </div>
           </div>
         </div>

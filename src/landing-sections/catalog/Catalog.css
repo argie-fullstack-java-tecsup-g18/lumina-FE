@@ -41,13 +41,21 @@
 }
 
 .catalog__search {
-  @apply flex items-center gap-2;
+  @apply flex flex-col items-start gap-3;
+  @apply md:flex-row md:items-center;
 }
 
-.catalog__search-input {
-  @apply body-1 h-11 w-full min-w-0 flex-1 rounded-xs border border-caramel bg-transparent px-4 text-espresso;
-  @apply placeholder:text-warm-gray;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
+.catalog__field--select {
+  @apply shrink-0 w-full md:w-[210px];
+}
+
+.catalog__search-actions {
+  @apply flex items-center gap-1 w-full;
+  @apply min-w-0;
+}
+
+.catalog__search-btn {
+  @apply h-12 shrink-0;
 }
 
 .catalog__grid {
