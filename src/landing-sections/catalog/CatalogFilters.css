@@ -1,8 +1,8 @@
 @reference "../../styles/global.css";
 
 .catalog-filters {
-  @apply flex h-fit flex-col gap-6 rounded-xs border border-charcoal/10 bg-warm-white;
-  @apply p-6;
+  @apply p-6 flex h-fit flex-col gap-6;
+  @apply rounded-xs border border-charcoal/10 bg-warm-white;
 }
 
 .catalog-filters__group {
@@ -10,55 +10,10 @@
 }
 
 .catalog-filters__title {
-  @apply text-espresso;
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 500;
-  line-height: 1.2;
+  @apply text-espresso text-xl;
+  @apply md:text-2xl;
 }
 
 .catalog-filters__list {
   @apply flex flex-wrap gap-2.5;
-}
-
-.catalog-filters__radios {
-  @apply flex flex-col gap-3;
-}
-
-.catalog-filters__radio {
-  @apply flex cursor-pointer items-center gap-3 select-none;
-}
-
-.catalog-filters__radio-input {
-  position: absolute;
-  width: 0;
-  height: 0;
-  opacity: 0;
-}
-
-.catalog-filters__radio-circle {
-  @apply inline-flex size-5 shrink-0 items-center justify-center rounded-full border border-espresso;
-  transition: border-color 200ms ease;
-}
-
-.catalog-filters__radio-circle::after {
-  content: '';
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background-color: var(--color-espresso);
-  transform: scale(0);
-  transition: transform 150ms ease-in-out;
-}
-
-.catalog-filters__radio-input:checked + .catalog-filters__radio-circle::after {
-  transform: scale(1);
-}
-
-.catalog-filters__radio-input:focus-visible + .catalog-filters__radio-circle {
-  @apply outline-2 outline-offset-2 outline-caramel;
-}
-
-.catalog-filters__radio-label {
-  @apply body-2 text-espresso;
 }
