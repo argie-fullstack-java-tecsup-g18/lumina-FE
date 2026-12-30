@@ -1,7 +1,6 @@
 import { Button } from '../../Components/Button/Button'
 import { Chip } from '../../Components/Chip/Chip'
-import { jarTypes, sortOptions } from './filterOptions'
-import type { SortOption } from './filterOptions'
+import { jarTypes } from './filterOptions'
 import './CatalogFilters.css'
 
 export interface CatalogFiltersProps {
@@ -10,8 +9,6 @@ export interface CatalogFiltersProps {
   onCategoriesChange: (categories: string[]) => void
   activeJarTypes: string[]
   onJarTypesChange: (jarTypes: string[]) => void
-  sortBy: SortOption
-  onSortChange: (sortBy: SortOption) => void
   onClear: () => void
 }
 
@@ -26,12 +23,8 @@ export const CatalogFilters = ({
   onCategoriesChange,
   activeJarTypes,
   onJarTypesChange,
-  sortBy,
-  onSortChange,
   onClear,
 }: CatalogFiltersProps) => {
-  const isAllCategories = activeCategories.length === 0
-
   return (
     <div className="catalog-filters">
       <div className="catalog-filters__group">
@@ -55,52 +48,17 @@ export const CatalogFilters = ({
       <div className="catalog-filters__group">
         <h5 className="catalog-filters__title">Categorías</h5>
         <div className="catalog-filters__list">
-          {categories.map((category) => {
-            const isAll = category === 'Todos'
-            const isActive = isAll
-              ? isAllCategories
-              : activeCategories.includes(category)
-
-            return (
-              <Chip
-                key={category}
-                size="sm"
-                active={isActive}
-                onClick={() =>
-                  onCategoriesChange(
-                    isAll
-                      ? []
-                      : toggleOption(activeCategories, category),
-                  )
-                }
-              >
-                {category}
-              </Chip>
-            )
-          })}
-        </div>
-      </div>
-
-      <div className="catalog-filters__group">
-        <h5 className="catalog-filters__title">Ordenar</h5>
-        <div className="catalog-filters__radios">
-          {sortOptions.map((option) => (
-            <label key={option.value} className="catalog-filters__radio">
-              <input
-                type="radio"
-                name="sort"
-                value={option.value}
-                checked={sortBy === option.value}
-                onChange={(event) =>
-                  onSortChange(event.target.value as SortOption)
-                }
-                className="catalog-filters__radio-input"
-              />
-              <span className="catalog-filters__radio-circle" />
-              <span className="catalog-filters__radio-label">
-                {option.label}
-              </span>
-            </label>
+          {categories.map((category) => (
+            <Chip
+              key={category}
+              size="sm"
+              active={activeCategories.includes(category)}
+              onClick={() =>
+                onCategoriesChange(toggleOption(activeCategories, category))
+              }
+            >
+              {category}
+            </Chip>
           ))}
         </div>
       </div>

@@ -1,4 +1,4 @@
-export type SortOption = 'az' | 'za' | 'price_asc' | 'price_desc'
+export type SortOption = 'none' | 'az' | 'za' | 'price_asc' | 'price_desc'
 
 export interface SortOptionItem {
   value: SortOption
@@ -6,7 +6,6 @@ export interface SortOptionItem {
 }
 
 export const categories = [
-  'Todos',
   'Descanso',
   'Bienestar',
   'Mindfulness',
@@ -21,6 +20,7 @@ export const jarTypes = [
 ]
 
 export const sortOptions: SortOptionItem[] = [
+  { value: 'none', label: 'Ninguno' },
   { value: 'az', label: 'A-Z' },
   { value: 'za', label: 'Z-A' },
   { value: 'price_asc', label: 'Precio de menor a mayor' },
