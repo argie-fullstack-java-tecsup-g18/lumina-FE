@@ -1,14 +1,11 @@
 @reference "../../styles/global.css";
 
 .chip {
-  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full;
-  @apply bg-greige px-4 py-1.5 text-espresso;
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xs;
+  @apply bg-greige px-4 py-1.5 font-medium;
   @apply transition-colors duration-200;
   @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
   @apply disabled:pointer-events-none disabled:opacity-50;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  line-height: 1.5;
 }
 
 .chip--sm {
