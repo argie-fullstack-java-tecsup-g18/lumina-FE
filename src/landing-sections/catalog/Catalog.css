@@ -54,12 +54,6 @@
   @apply min-w-0;
 }
 
-.catalog__search-clear {
-  @apply flex shrink-0 items-center justify-center p-0;
-  @apply text-warm-gray/60 hover:text-caramel focus-visible:text-caramel;
-  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
-}
-
 #catalog-search-input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   appearance: none;
