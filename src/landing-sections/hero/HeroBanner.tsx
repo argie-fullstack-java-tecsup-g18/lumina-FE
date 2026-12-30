@@ -33,7 +33,7 @@ export const HeroBanner = () => {
             Enciende la calma, ilumina tu esencia.
           </h1>
           <p className="hero-banner__text">
-            Velas aromáticas artesanales  para tu bienestar.
+            Velas aromáticas artesanales <br /> para tu bienestar.
           </p>
           <div className="hero-banner__actions">
             <Button
