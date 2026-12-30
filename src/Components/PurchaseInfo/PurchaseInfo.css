@@ -1,0 +1,51 @@
+@reference "../../styles/global.css";
+
+.purchase-info {
+  @apply relative w-full overflow-hidden bg-linear-to-br from-[#f7eee5] to-[#f5ede2];
+  @apply lg:min-h-[380px] lg:bg-none lg:bg-warm-white;
+}
+
+.purchase-info__bg {
+  @apply pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat;
+  @apply opacity-35 md:opacity-90 lg:opacity-100;
+  background-image: url('../../assets/images/velas-lumina-lavanda-y-miel.avif');
+}
+
+.purchase-info__inner {
+  @apply relative z-10 mx-auto flex w-full max-w-7xl items-center px-6 py-14;
+  @apply md:px-12 md:py-16;
+  @apply xl:px-24 xl:py-20;
+}
+
+.purchase-info__content {
+  @apply flex w-full flex-col gap-6;
+  @apply lg:max-w-lg;
+}
+
+.purchase-info__header {
+  @apply flex flex-col gap-3 text-left;
+}
+
+.purchase-info__title {
+  @apply text-espresso;
+}
+
+.purchase-info__subtitle {
+  @apply body-1 text-charcoal;
+}
+
+.purchase-info__steps {
+  @apply flex flex-col gap-4;
+}
+
+.purchase-info__step {
+  @apply flex items-center gap-3;
+}
+
+.purchase-info__step-number {
+  @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-caramel text-sm font-medium text-warm-white;
+}
+
+.purchase-info__step-text {
+  @apply body-1 text-charcoal;
+}
