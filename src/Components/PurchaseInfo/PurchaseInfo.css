@@ -2,7 +2,8 @@
 
 .purchase-info {
   @apply relative w-full overflow-hidden bg-linear-to-br from-[#f7eee5] to-[#f5ede2];
-  @apply lg:min-h-[380px] lg:bg-none lg:bg-warm-white;
+  /* min h 520px */
+  @apply lg:min-h-[32.5rem] lg:bg-none lg:bg-warm-white;
 }
 
 .purchase-info__bg {
