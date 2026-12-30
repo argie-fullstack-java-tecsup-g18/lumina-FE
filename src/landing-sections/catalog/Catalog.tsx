@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { IconArrowRight, IconSearch } from '@tabler/icons-react'
 import { Button } from '../../Components/Button/Button'
 import { Select } from '../../Components/Select/Select'
@@ -154,10 +155,18 @@ const getPrice = (price: CardProductProps['price']): number =>
   typeof price === 'number' ? price : 0
 
 export const Catalog = () => {
+  const navigate = useNavigate()
+  const location = useLocation()
   const [activeCategories, setActiveCategories] = useState<string[]>([])
   const [activeJarTypes, setActiveJarTypes] = useState<string[]>([])
   const [sortBy, setSortBy] = useState<SortOption>('none')
   const [searchQuery, setSearchQuery] = useState('')
+
+useEffect(() => {
+    if (location.pathname === '/catalogo') {
+      window.scrollTo(0, 0)
+    }
+  }, [location.pathname])
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
 
@@ -217,16 +226,18 @@ export const Catalog = () => {
               cada rincón de tu hogar.
             </p>
           </div>
-          <Button
-            className="catalog__all-btn"
-            icon={<IconArrowRight aria-hidden="true" />}
-            iconPosition="right"
-            onClick={() => {
-              window.location.hash = 'descubre';
-            }}
-          >
-            Explorar todo el catálogo
-          </Button>
+          {location.pathname !== '/catalogo' && (
+            <Button
+              className="catalog__all-btn"
+              icon={<IconArrowRight aria-hidden="true" />}
+              iconPosition="right"
+              onClick={() => {
+                navigate('/catalogo')
+              }}
+            >
+              Explorar todo el catálogo
+            </Button>
+          )}
         </header>
 
         <div className="catalog__layout">
