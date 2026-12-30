@@ -2,7 +2,6 @@
 
 .select {
   @apply relative shrink-0;
-  width: 210px;
 }
 
 .select__select {
