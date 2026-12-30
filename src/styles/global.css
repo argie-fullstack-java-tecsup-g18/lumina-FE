@@ -140,12 +140,12 @@ h4 { /* 24px | LH 36px (1.5) */
   line-height: var(--leading-normal);
 }
 
-h5 { /* 18px | LH 27px (1.5) */
+h5 { /* 20px | LH 27px (1.5) */
   font-size: 1.25rem;
   line-height: var(--leading-normal);
 }
 
-h6 { /* 16px | LH 20.8px (1.3) */
+h6 { /* 18px | LH 20.8px (1.3) */
   font-size: 1.125rem;
   line-height: var(--leading-snug);
 }
