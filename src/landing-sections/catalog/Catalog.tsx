@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IconSearch } from '@tabler/icons-react'
+import { IconArrowRight, IconSearch } from '@tabler/icons-react'
 import { Button } from '../../Components/Button/Button'
 import { Select } from '../../Components/Select/Select'
 import { TextField } from '../../Components/TextField/TextField'
@@ -207,14 +207,26 @@ export const Catalog = () => {
     <section id="coleccion" className="catalog">
       <div className="catalog__inner">
         <header className="catalog__header">
-          <span className="catalog__overline">Catálogo</span>
-          <h2 className="catalog__title">
-            Velas que acompañan tu calma
-          </h2>
-          <p className="catalog__text">
-            Aromas artesanales elaborados en pequeños lotes para iluminar
-            cada rincón de tu hogar.
-          </p>
+          <div className="flex flex-col gap-3 max-w-2xl text-left">
+            <span className="catalog__overline">Catálogo</span>
+            <h2 className="catalog__title">
+              Velas que acompañan tu calma
+            </h2>
+            <p className="catalog__text">
+              Aromas artesanales elaborados en pequeños lotes para iluminar
+              cada rincón de tu hogar.
+            </p>
+          </div>
+          <Button
+            className="catalog__all-btn"
+            icon={<IconArrowRight aria-hidden="true" />}
+            iconPosition="right"
+            onClick={() => {
+              window.location.hash = 'descubre';
+            }}
+          >
+            Explorar todo el catálogo
+          </Button>
         </header>
 
         <div className="catalog__layout">
@@ -229,7 +241,7 @@ export const Catalog = () => {
             />
 
             <MarketingCard
-            className="!hidden lg:!flex"
+              className="!hidden lg:!flex"
               logo={
                 <img
                   src={luminaLogo}
@@ -251,48 +263,49 @@ export const Catalog = () => {
           </aside>
 
           <div className="catalog__products">
-            <form
-              className="catalog__search"
-              role="search"
-              onSubmit={(event) => event.preventDefault()}
-            >
-              <Select
-                id="catalog-sort"
-                label="Ordenar por"
-                value={sortBy}
-                onChange={(event) =>
-                  setSortBy(event.target.value as SortOption)
-                }
-                className="catalog__field--select"
+            <div className="catalog__toolbar">
+              <form
+                className="catalog__search"
+                role="search"
+                onSubmit={(event) => event.preventDefault()}
               >
-                {sortOptions.map((option) => (
-                  <option key={option.value} value={option.value}>
-                    {option.label}
-                  </option>
-                ))}
-              </Select>
+                <Select
+                  id="catalog-sort"
+                  label="Ordenar por"
+                  value={sortBy}
+                  onChange={(event) => setSortBy(event.target.value as SortOption)}
+                  className="catalog__field--select"
+                >
+                  {sortOptions.map((option) => (
+                    <option key={option.value} value={option.value}>
+                      {option.label}
+                    </option>
+                  ))}
+                </Select>
 
-              <div className="catalog__search-actions">
-                <TextField
-                  id="catalog-search-input"
-                  type="search"
-                  label="Buscar velas..."
-                  placeholder=" "
-                  value={searchQuery}
-                  onChange={(event) => setSearchQuery(event.target.value)}
-                  onClear={() => setSearchQuery('')}
-                  aria-label="Buscar velas"
-                  className="catalog__field--search"
-                />
+                <div className="catalog__search-actions">
+                  <TextField
+                    id="catalog-search-input"
+                    type="search"
+                    label="Buscar velas..."
+                    placeholder=" "
+                    value={searchQuery}
+                    onChange={(event) => setSearchQuery(event.target.value)}
+                    onClear={() => setSearchQuery('')}
+                    aria-label="Buscar velas"
+                    className="catalog__field--search"
+                  />
 
-                <Button
-                  type="submit"
-                  icon={<IconSearch aria-hidden="true" />}
-                  aria-label="Buscar"
-                  className="catalog__search-btn"
-                />
-              </div>
-            </form>
+                  <Button
+                    variant="secondary"
+                    type="submit"
+                    icon={<IconSearch aria-hidden="true" />}
+                    aria-label="Buscar"
+                    className="catalog__search-btn"
+                  />
+                </div>
+              </form>
+            </div>
 
             <div className="catalog__grid">
               {sortedProducts.length === 0 ? (
