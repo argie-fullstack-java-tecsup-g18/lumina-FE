@@ -29,7 +29,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Lavanda - Flor seca',
     weight: '200g',
     price: 49,
-    image: 'https://picsum.photos/seed/lumina-serenidad/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732677/generation/lumina/catalogo/tranparente-pulido/serenidad_kw3ptm.avif',
     tag: 'Más vendida',
   },
   {
@@ -40,7 +40,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Bergamota - Té verde',
     weight: '200g',
     price: 55,
-    image: 'https://picsum.photos/seed/lumina-solsticio/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732679/generation/lumina/catalogo/tranparente-pulido/solsticio_dewepp.avif',
   },
   {
     id: 'raices',
@@ -50,7 +50,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Cedro - Vetiver',
     weight: '200g',
     price: 52,
-    image: 'https://picsum.photos/seed/lumina-raices/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732675/generation/lumina/catalogo/tranparente-pulido/raices_wlpcmg.avif',
   },
   {
     id: 'rocio',
@@ -60,7 +60,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Jazmín - Almizcle',
     weight: '200g',
     price: 58,
-    image: 'https://picsum.photos/seed/lumina-rocio/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732677/generation/lumina/catalogo/tranparente-pulido/rocio_otlq7c.avif',
     tag: 'Nueva',
   },
   {
@@ -71,7 +71,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Vainilla - Miel',
     weight: '200g',
     price: 62,
-    image: 'https://picsum.photos/seed/lumina-refugio/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732675/generation/lumina/catalogo/tranparente-pulido/refugio_fr1jfy.avif',
   },
   {
     id: 'enfoque',
@@ -81,7 +81,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Romero - Eucalipto',
     weight: '200g',
     price: 46,
-    image: 'https://picsum.photos/seed/lumina-enfoque/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732674/generation/lumina/catalogo/tranparente-pulido/enfoque_vtv9y6.avif',
   },
   {
     id: 'horizonte',
@@ -91,7 +91,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Lima - Verbena',
     weight: '200g',
     price: 54,
-    image: 'https://picsum.photos/seed/lumina-horizonte/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732674/generation/lumina/catalogo/tranparente-pulido/horizonte_ievunh.avif',
   },
   {
     id: 'silencio',
@@ -101,7 +101,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Sándalo - Lavanda',
     weight: '200g',
     price: 48,
-    image: 'https://picsum.photos/seed/lumina-silencio/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732678/generation/lumina/catalogo/tranparente-pulido/silencio_giuops.avif',
     tag: 'Edición limitada',
   },
   {
@@ -112,7 +112,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Azahar - Ámbar',
     weight: '200g',
     price: 50,
-    image: 'https://picsum.photos/seed/lumina-nectar/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732672/generation/lumina/catalogo/tranparente-pulido/nectar_tas7ds.avif',
   },
   {
     id: 'origen',
@@ -122,7 +122,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Salvia - Ciprés',
     weight: '200g',
     price: 56,
-    image: 'https://picsum.photos/seed/lumina-origen/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732676/generation/lumina/catalogo/tranparente-pulido/origen_ygzesb.avif',
   },
   {
     id: 'alegria',
@@ -132,7 +132,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Bergamota - Mandarina',
     weight: '200g',
     price: 45,
-    image: 'https://picsum.photos/seed/lumina-alegria/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732673/generation/lumina/catalogo/tranparente-pulido/alegria_rj69ql.avif',
   },
   {
     id: 'brisa-de-coco',
@@ -142,7 +142,7 @@ const baseProducts: Omit<CatalogProduct, 'jarType'>[] = [
     scent: 'Coco - Ámbar',
     weight: '200g',
     price: 60,
-    image: 'https://picsum.photos/seed/lumina-brisa-de-coco/600/750',
+    image: 'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732673/generation/lumina/catalogo/tranparente-pulido/brisa_de_coco_zfvnbd.avif',
   },
 ]
 
