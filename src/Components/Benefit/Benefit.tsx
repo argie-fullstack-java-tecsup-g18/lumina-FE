@@ -29,7 +29,7 @@ export const Benefit = ({ icon, label, className }: BenefitProps) => {
     <div className={classes}>
       <IconComponent
         size={38}
-        stroke={1.6}
+        stroke={1}
         aria-hidden="true"
         className="benefit__icon"
       />

@@ -7,8 +7,10 @@
 
 .benefit__icon {
   @apply size-[38px] shrink-0 text-espresso;
+  @apply md:size-[48px] lg:size-[58px];
 }
 
 .benefit__label {
-  @apply body-2 whitespace-nowrap font-medium text-espresso;
+  @apply text-base whitespace-nowrap font-medium text-espresso;
+  @apply md:text-lg;
 }
