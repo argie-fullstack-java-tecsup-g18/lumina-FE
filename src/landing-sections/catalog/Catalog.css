@@ -10,8 +10,7 @@
 }
 
 .catalog__header {
-  @apply flex w-full flex-col items-start gap-6;
-  @apply lg:flex-row lg:items-center lg:justify-between;
+  @apply flex w-full max-w-2xl flex-col items-start gap-3 text-left;
 }
 
 .catalog__overline {
@@ -79,4 +78,12 @@
   @apply sm:grid-cols-2;
   @apply lg:grid-cols-2;
   @apply xl:grid-cols-3;
+}
+
+.catalog__pagination.pagination {
+  @apply justify-end;
+}
+
+.catalog__bottom {
+  @apply flex justify-end;
 }

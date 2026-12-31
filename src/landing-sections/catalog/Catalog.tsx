@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { IconArrowRight, IconSearch } from '@tabler/icons-react'
 import { Button } from '../../Components/Button/Button'
@@ -8,6 +8,7 @@ import { CardProduct } from '../../Components/CardProduct/CardProducts'
 import type { CardProductProps } from '../../Components/CardProduct/CardProducts'
 import { EmptyCatalog } from '../../Components/EmptyCatalog/EmptyCatalog'
 import { MarketingCard } from '../../Components/MarketingCard/MarketingCard'
+import { Pagination } from '../../Components/Pagination/Pagination'
 import luminaLogo from '../../assets/images/rebrand-lumina-logo.avif'
 import luminaJars from '../../assets/images/lumina-jars.avif'
 import { CatalogFilters } from './CatalogFilters'
@@ -154,9 +155,14 @@ const products: CatalogProduct[] = baseProducts.map((product, index) => ({
 const getPrice = (price: CardProductProps['price']): number =>
   typeof price === 'number' ? price : 0
 
+const CATALOG_PAGE_SIZE = 12
+const LANDING_PAGE_SIZE = 6
+
 export const Catalog = () => {
   const navigate = useNavigate()
   const location = useLocation()
+  const productsRef = useRef<HTMLDivElement>(null)
+  const isCatalogPage = location.pathname === '/catalogo'
   const [activeCategories, setActiveCategories] = useState<string[]>(() => {
     const category = new URLSearchParams(location.search).get('categoria')
     return category && categories.includes(category) ? [category] : []
@@ -167,12 +173,13 @@ export const Catalog = () => {
   })
   const [sortBy, setSortBy] = useState<SortOption>('none')
   const [searchQuery, setSearchQuery] = useState('')
+  const [currentPage, setCurrentPage] = useState(1)
 
   useEffect(() => {
-    if (location.pathname === '/catalogo') {
+    if (isCatalogPage) {
       window.scrollTo(0, 0)
     }
-  }, [location.pathname])
+  }, [isCatalogPage])
 
   const normalizedQuery = searchQuery.trim().toLowerCase()
 
@@ -211,39 +218,63 @@ export const Catalog = () => {
         }
       })
 
+  const pageSize = isCatalogPage ? CATALOG_PAGE_SIZE : LANDING_PAGE_SIZE
+  const totalPages = isCatalogPage
+    ? Math.max(1, Math.ceil(sortedProducts.length / pageSize))
+    : 1
+  const safeCurrentPage = Math.min(currentPage, totalPages)
+  const paginatedProducts = isCatalogPage
+    ? sortedProducts.slice(
+        (safeCurrentPage - 1) * pageSize,
+        safeCurrentPage * pageSize,
+      )
+    : sortedProducts.slice(0, pageSize)
+
+  const handleCategoriesChange = (value: string[]) => {
+    setActiveCategories(value)
+    setCurrentPage(1)
+  }
+
+  const handleJarTypesChange = (value: string[]) => {
+    setActiveJarTypes(value)
+    setCurrentPage(1)
+  }
+
+  const handleSortChange = (value: SortOption) => {
+    setSortBy(value)
+    setCurrentPage(1)
+  }
+
+  const handleSearchChange = (value: string) => {
+    setSearchQuery(value)
+    setCurrentPage(1)
+  }
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page)
+    productsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
   const handleClearFilters = () => {
     setActiveCategories([])
     setActiveJarTypes([])
     setSortBy('none')
     setSearchQuery('')
+    setCurrentPage(1)
   }
 
   return (
     <section id="catalog" className="catalog">
       <div className="catalog__inner">
         <header className="catalog__header">
-          <div className="flex flex-col gap-3 max-w-2xl text-left">
-            <span className="catalog__overline">Catálogo</span>
-            <h2 className="catalog__title">
-              Velas que acompañan tu calma
-            </h2>
-            <p className="catalog__text">
-              Aromas artesanales elaborados en pequeños lotes para iluminar
-              cada rincón de tu hogar.
-            </p>
-          </div>
-          {location.pathname !== '/catalogo' && (
-            <Button
-              className="catalog__all-btn"
-              icon={<IconArrowRight aria-hidden="true" />}
-              iconPosition="right"
-              onClick={() => {
-                navigate('/catalogo')
-              }}
-            >
-              Explorar todo el catálogo
-            </Button>
-          )}
+          <span className="catalog__overline">Catálogo</span>
+          <h2 className="catalog__title">
+            Velas que acompañan tu calma
+          </h2>
+          <p className="catalog__text">
+            Aromas artesanales elaborados en pequeños lotes para iluminar
+            cada rincón de tu hogar.
+          </p>
         </header>
 
         <div className="catalog__layout">
@@ -251,9 +282,9 @@ export const Catalog = () => {
             <CatalogFilters
               categories={categories}
               activeCategories={activeCategories}
-              onCategoriesChange={setActiveCategories}
+              onCategoriesChange={handleCategoriesChange}
               activeJarTypes={activeJarTypes}
-              onJarTypesChange={setActiveJarTypes}
+              onJarTypesChange={handleJarTypesChange}
               onClear={handleClearFilters}
             />
 
@@ -279,7 +310,7 @@ export const Catalog = () => {
             />
           </aside>
 
-          <div className="catalog__products">
+          <div className="catalog__products" ref={productsRef}>
             <div className="catalog__toolbar">
               <form
                 className="catalog__search"
@@ -290,7 +321,9 @@ export const Catalog = () => {
                   id="catalog-sort"
                   label="Ordenar por"
                   value={sortBy}
-                  onChange={(event) => setSortBy(event.target.value as SortOption)}
+                  onChange={(event) =>
+                    handleSortChange(event.target.value as SortOption)
+                  }
                   className="catalog__field--select"
                 >
                   {sortOptions.map((option) => (
@@ -307,8 +340,8 @@ export const Catalog = () => {
                     label="Buscar velas..."
                     placeholder=" "
                     value={searchQuery}
-                    onChange={(event) => setSearchQuery(event.target.value)}
-                    onClear={() => setSearchQuery('')}
+                    onChange={(event) => handleSearchChange(event.target.value)}
+                    onClear={() => handleSearchChange('')}
                     aria-label="Buscar velas"
                     className="catalog__field--search"
                   />
@@ -328,7 +361,7 @@ export const Catalog = () => {
               {sortedProducts.length === 0 ? (
                 <EmptyCatalog onReset={handleClearFilters} />
               ) : (
-                sortedProducts.map((product) => (
+                paginatedProducts.map((product) => (
                   <CardProduct
                     key={product.id}
                     image={product.image}
@@ -344,6 +377,28 @@ export const Catalog = () => {
                 ))
               )}
             </div>
+
+            {isCatalogPage ? (
+              <Pagination
+                currentPage={safeCurrentPage}
+                totalPages={totalPages}
+                onPageChange={handlePageChange}
+                className="catalog__pagination"
+              />
+            ) : (
+              <div className="catalog__bottom">
+                <Button
+                  className="catalog__all-btn"
+                  icon={<IconArrowRight aria-hidden="true" />}
+                  iconPosition="right"
+                  onClick={() => {
+                    navigate('/catalogo')
+                  }}
+                >
+                  Explorar todo el catálogo
+                </Button>
+              </div>
+            )}
           </div>
 
           <MarketingCard
