@@ -1,8 +1,8 @@
 @reference "../../styles/global.css";
 
 .card-product {
-  /* min h 450px */
-  @apply flex h-full min-h-[28.125rem] max-h-[28.125rem] flex-col overflow-hidden;
+  /* min h 475px */
+  @apply flex h-full min-h-[29.6875rem] max-h-[29.6875rem] flex-col overflow-hidden;
   @apply rounded-xs bg-warm-white;
   @apply shadow-[0px_0px_6px_0px_rgba(115,115,115,0.5)];
   /* box-shadow: 0px 0px 6px 0px rgba(115, 115, 115, 0.5); */
@@ -10,7 +10,7 @@
 }
 
 .card-product__media {
-  @apply relative h-64 w-full shrink-0 overflow-hidden bg-linen;
+  @apply relative h-72 w-full shrink-0 overflow-hidden bg-linen;
 }
 
 .card-product__image {
