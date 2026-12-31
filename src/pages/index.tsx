@@ -2,6 +2,7 @@ import React from 'react'
 import { useNavigate } from 'react-router-dom'
 import { HeroBanner } from '../landing-sections/hero/HeroBanner'
 import { Catalog } from '../landing-sections/catalog/Catalog'
+import { Categories } from '../landing-sections/categories/Categories'
 import { CollectionBanner } from '../Components/CollectionBanner/CollectionBanner'
 import { PurchaseInfo } from '../Components/PurchaseInfo/PurchaseInfo'
 
@@ -11,6 +12,7 @@ export const IndexPage: React.FC = () => {
   return (
     <main>
       <HeroBanner />
+      <Categories />
       <CollectionBanner
         overline="Nueva colección"
         title={

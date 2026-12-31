@@ -8,6 +8,7 @@ import {
 } from '@tabler/icons-react'
 import { Button } from '../Components/Button/Button'
 import { Chip } from '../Components/Chip/Chip'
+import { CategoryCard } from '../Components/CategoryCard/CategoryCard'
 
 const filters = [
   'Todos',
@@ -18,9 +19,33 @@ const filters = [
   'Intención',
 ]
 
+const categorySamples = [
+  {
+    title: 'Descanso',
+    imageUrl:
+      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732677/generation/lumina/catalogo/tranparente-pulido/serenidad_kw3ptm.avif',
+  },
+  {
+    title: 'Bienestar',
+    imageUrl:
+      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732679/generation/lumina/catalogo/tranparente-pulido/solsticio_dewepp.avif',
+  },
+  {
+    title: 'Mindfulness',
+    imageUrl:
+      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732675/generation/lumina/catalogo/tranparente-pulido/raices_wlpcmg.avif',
+  },
+  {
+    title: 'Amor propio',
+    imageUrl:
+      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732677/generation/lumina/catalogo/tranparente-pulido/rocio_otlq7c.avif',
+  },
+]
+
 export const DesignSystemPage: React.FC = () => {
   const [isLiked, setIsLiked] = useState(false)
   const [activeFilter, setActiveFilter] = useState('Todos')
+  const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
 
   return (
     <div className="space-y-6">
@@ -284,7 +309,7 @@ export const DesignSystemPage: React.FC = () => {
             </div>
           </div>
 
-          <div>
+          <div className="border-b border-charcoal/40 pb-5">
             <span className="caption text-caramel font-medium !text-left">Solo icono · Filled Espresso, Filled Caramel, Outlined Espresso y Outlined Caramel</span>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <Button
@@ -337,6 +362,42 @@ export const DesignSystemPage: React.FC = () => {
                 aria-pressed={isLiked}
                 onClick={() => setIsLiked((liked) => !liked)}
               />
+            </div>
+          </div>
+
+          <div>
+            <span className="caption text-caramel font-medium !text-left">
+              Text · Sin min-width, fondo transparente · warm-white, espresso y caramel
+            </span>
+            <div className="mt-3 flex flex-wrap items-center gap-6">
+              <div className="flex flex-wrap items-center gap-3">
+                <Button
+                  variant="text"
+                  color="espresso"
+                  icon={<IconArrowRight aria-hidden="true" />}
+                  iconPosition="right"
+                >
+                  Botón texto
+                </Button>
+                <Button
+                  variant="text"
+                  color="caramel"
+                  icon={<IconArrowRight aria-hidden="true" />}
+                  iconPosition="right"
+                >
+                  Botón texto
+                </Button>
+              </div>
+              <span className="inline-flex items-center rounded-xs bg-espresso px-3">
+                <Button
+                  variant="text"
+                  color="warm-white"
+                  icon={<IconArrowRight aria-hidden="true" />}
+                  iconPosition="right"
+                >
+                  Botón texto
+                </Button>
+              </span>
             </div>
           </div>
         </div>
@@ -394,6 +455,54 @@ export const DesignSystemPage: React.FC = () => {
                   {filter}
                 </Chip>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className='mx-auto max-w-7xl space-y-12 my-10 pb-6'>
+        <header className="mb-10">
+          <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
+            Categorías
+          </span>
+          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+            Muestrario de CategoryCard
+          </h1>
+        </header>
+
+        <div className="rounded-2xl border border-charcoal/40 bg-warm-white p-6 text-left">
+          <div className="border-b border-charcoal/40 pb-5">
+            <span className="caption text-caramel font-medium !text-left">
+              Variante botón · onSelect
+            </span>
+            <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {categorySamples.map((category) => (
+                <CategoryCard
+                  key={category.title}
+                  title={category.title}
+                  imageUrl={category.imageUrl}
+                  onSelect={setSelectedCategory}
+                />
+              ))}
+            </div>
+            <p className="caption mt-5 text-charcoal">
+              Categoría seleccionada:{' '}
+              <span className="font-semibold text-caramel">
+                {selectedCategory ?? 'ninguna'}
+              </span>
+            </p>
+          </div>
+
+          <div className="pt-5">
+            <span className="caption text-caramel font-medium !text-left">
+              Variante enlace · href
+            </span>
+            <div className="mt-5 max-w-[180px]">
+              <CategoryCard
+                title="Catálogo completo"
+                imageUrl={categorySamples[0].imageUrl}
+                href="/catalogo"
+              />
             </div>
           </div>
         </div>
