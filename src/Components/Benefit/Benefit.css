@@ -1,0 +1,14 @@
+@reference "../../styles/global.css";
+
+.benefit {
+  @apply flex flex-col items-center justify-center gap-2 text-center;
+  @apply lg:flex-row lg:items-center lg:justify-start lg:gap-3 lg:text-left;
+}
+
+.benefit__icon {
+  @apply size-[38px] shrink-0 text-espresso;
+}
+
+.benefit__label {
+  @apply body-2 whitespace-nowrap font-medium text-espresso;
+}
