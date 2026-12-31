@@ -19,6 +19,7 @@
 
 .category-card__title {
   @apply leading-snug text-espresso transition-colors duration-200;
+  @apply md:text-2xl lg:text-[1.75rem];
   @apply group-hover:text-caramel;
 }
 
