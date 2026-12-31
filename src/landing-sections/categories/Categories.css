@@ -1,0 +1,57 @@
+@reference "../../styles/global.css";
+
+.categories {
+  @apply flex flex-col gap-12 bg-espresso py-10 px-16;
+  @apply md:p-16 lg:px-4;
+}
+
+.categories__title {
+  @apply text-2xl text-center font-semibold uppercase tracking-wide text-warm-white;
+}
+
+.categories__carousel {
+  @apply relative;
+}
+
+.categories__grid {
+  @apply flex gap-8;
+  @apply md:gap-12 lg:gap-4 xl:gap-12 2xl:gap-32;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.categories__grid::-webkit-scrollbar {
+  display: none;
+}
+
+.categories__card {
+  width: 180px;
+  max-width: 100%;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+.categories__nav.button {
+  @apply absolute top-1/2 z-10 -translate-y-1/2 rounded-full;
+  @apply lg:hidden;
+}
+
+.categories__nav--prev {
+  @apply -left-12;
+}
+
+.categories__nav--next {
+  @apply -right-12;
+}
+
+@media (min-width: 1024px) {
+  .categories__grid {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+}
