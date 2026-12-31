@@ -8,27 +8,27 @@ const categories = [
   {
     title: 'Bienestar',
     imageUrl:
-      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732679/generation/lumina/catalogo/tranparente-pulido/solsticio_dewepp.avif',
+      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798748164/generation/lumina/catalogo/categories/bienestar_mhndli.avif',
   },
   {
     title: 'Descanso',
     imageUrl:
-      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732677/generation/lumina/catalogo/tranparente-pulido/serenidad_kw3ptm.avif',
+      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798748169/generation/lumina/catalogo/categories/descanso_ewkaw6.avif',
   },
   {
     title: 'Mindfulness',
     imageUrl:
-      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732675/generation/lumina/catalogo/tranparente-pulido/raices_wlpcmg.avif',
+      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798748173/generation/lumina/catalogo/categories/mindfulness_hwjqza.avif',
   },
   {
     title: 'Amor propio',
     imageUrl:
-      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732677/generation/lumina/catalogo/tranparente-pulido/rocio_otlq7c.avif',
+      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798748166/generation/lumina/catalogo/categories/amor-propio_xcu1lq.avif',
   },
   {
     title: 'Intención',
     imageUrl:
-      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732676/generation/lumina/catalogo/tranparente-pulido/origen_ygzesb.avif',
+      'https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798748171/generation/lumina/catalogo/categories/intencion_o3v1rl.avif',
   },
 ]
 
