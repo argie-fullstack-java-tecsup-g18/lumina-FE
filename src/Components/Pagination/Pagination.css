@@ -1,0 +1,29 @@
+@reference "../../styles/global.css";
+
+.pagination {
+  @apply flex items-center justify-center gap-2 sm:gap-3;
+}
+
+.pagination__list {
+  @apply m-0 flex list-none items-center gap-1 p-0 sm:gap-2;
+}
+
+.pagination__item {
+  @apply flex items-center justify-center;
+}
+
+.pagination__page.button {
+  @apply h-11 min-h-0 min-w-11 px-2.5 py-0;
+}
+
+.pagination__page.button--text:hover {
+  @apply bg-caramel/15;
+}
+
+.pagination__ellipsis {
+  @apply body-1 flex h-11 min-w-9 items-center justify-center px-1 tracking-widest text-warm-gray select-none;
+}
+
+.pagination__arrow.button {
+  @apply hover:bg-caramel/15;
+}
