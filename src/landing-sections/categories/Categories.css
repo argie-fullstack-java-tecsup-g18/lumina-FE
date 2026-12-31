@@ -36,8 +36,9 @@
   scroll-snap-align: start;
 }
 
-.categories__nav.button {
-  @apply absolute top-1/2 z-10 -translate-y-1/2 rounded-full;
+.categories__carousel .categories__nav.button {
+  @apply absolute top-1/2 z-20 size-11 min-h-0 -translate-y-1/2 rounded-full;
+  @apply bg-warm-white text-caramel hover:bg-linen;
   @apply lg:hidden;
 }
 
