@@ -8,20 +8,20 @@
   @apply disabled:pointer-events-none disabled:opacity-50;
 }
 
-.button--primary {
+.button--filled.button--color-primary {
   @apply bg-espresso text-warm-white hover:bg-charcoal/95;
 }
 
-.button--secondary {
+.button--filled.button--color-secondary {
   @apply bg-caramel text-warm-white hover:bg-taupe;
 }
 
-.button--outlined {
+.button--outlined.button--color-primary {
   @apply border border-espresso bg-transparent text-espresso;
   @apply hover:bg-charcoal hover:text-warm-white;
 }
 
-.button--outlined-caramel {
+.button--outlined.button--color-secondary {
   @apply border border-caramel bg-transparent text-caramel;
   @apply hover:bg-greige/90;
 }
@@ -32,18 +32,6 @@
 
 .button--with-label {
   min-width: 13.125rem; /* 210px */
-}
-
-.button--outlined .button__icon {
-  @apply text-espresso;
-}
-
-.button--outlined:hover .button__icon {
-  @apply text-warm-white;
-}
-
-.button--outlined-caramel .button__icon {
-  @apply text-caramel;
 }
 
 .button__icon {

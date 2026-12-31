@@ -1,21 +1,20 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import './Button.css'
 
-export type ButtonVariant =
-  | 'primary'
-  | 'secondary'
-  | 'outlined'
-  | 'outlined-caramel'
+export type ButtonVariant = 'filled' | 'outlined'
+export type ButtonColor = 'primary' | 'secondary'
 export type ButtonIconPosition = 'left' | 'right'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant
+  color?: ButtonColor
   icon?: ReactNode
   iconPosition?: ButtonIconPosition
 }
 
 export const Button = ({
-  variant = 'primary',
+  variant = 'filled',
+  color = 'primary',
   icon,
   iconPosition = 'left',
   children,
@@ -30,6 +29,7 @@ export const Button = ({
   const classes = [
     'button',
     `button--${variant}`,
+    `button--color-${color}`,
     isIconOnly && 'button--icon-only',
     hasLabel && 'button--with-label',
     className,
