@@ -37,7 +37,6 @@ export const HeroBanner = () => {
           </p>
           <div className="hero-banner__actions">
             <Button
-              variant="primary"
               onClick={() => {
                 window.location.hash = 'catalog'
               }}

@@ -23,7 +23,7 @@ export const EmptyCatalog = ({ onReset }: EmptyCatalogProps) => {
       </div>
 
       {onReset && (
-        <Button variant="primary" onClick={onReset}>
+        <Button onClick={onReset}>
           Restablecer filtros
         </Button>
       )}

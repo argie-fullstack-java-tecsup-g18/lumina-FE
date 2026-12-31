@@ -89,7 +89,7 @@ export const CardProduct = ({
           <span className="card-product__price">{formatPrice(price)}</span>
           <div className="card-product__actions">
             <Button
-              variant="outlined-caramel"
+              color="caramel"
               icon={
                 isFavorite ? (
                   <IconHeartFilled aria-hidden="true" />

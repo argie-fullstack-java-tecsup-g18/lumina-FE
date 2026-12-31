@@ -63,7 +63,7 @@ export const CatalogFilters = ({
         </div>
       </div>
 
-      <Button variant="secondary" className="w-full" onClick={onClear}>
+      <Button color="caramel" className="w-full" onClick={onClear}>
         Limpiar filtros
       </Button>
     </div>

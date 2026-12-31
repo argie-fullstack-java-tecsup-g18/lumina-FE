@@ -308,7 +308,7 @@ useEffect(() => {
                   />
 
                   <Button
-                    variant="secondary"
+                    color="caramel"
                     type="submit"
                     icon={<IconSearch aria-hidden="true" />}
                     aria-label="Buscar"

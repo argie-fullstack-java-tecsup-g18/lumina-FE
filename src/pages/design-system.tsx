@@ -189,10 +189,12 @@ export const DesignSystemPage: React.FC = () => {
 
         <div className="rounded-2xl border border-charcoal/40 bg-warm-white p-6 text-left">
           <div className="border-b border-charcoal/40 pb-5">
-            <span className="caption text-caramel font-medium !text-left">Primary · Espresso · rounded-xs</span>
+            <span className="caption text-caramel font-medium !text-left">Filled · Color Espresso · rounded-xs</span>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <Button>Botón primario</Button>
-              <Button icon={<IconPlus aria-hidden="true" />}>
+              <Button
+                icon={<IconPlus aria-hidden="true" />}
+              >
                 Agregar
               </Button>
               <Button
@@ -201,35 +203,41 @@ export const DesignSystemPage: React.FC = () => {
               >
                 Continuar
               </Button>
-              <Button disabled>Deshabilitado</Button>
+              <Button disabled>
+                Deshabilitado
+              </Button>
             </div>
           </div>
 
           <div className="border-b border-charcoal/40 pb-5">
-            <span className="caption text-caramel font-medium !text-left">Secondary · Caramel · rounded-xs</span>
+            <span className="caption text-caramel font-medium !text-left">Filled · Color Caramel · rounded-xs</span>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <Button variant="secondary">Botón secundario</Button>
+              <Button color="caramel">Botón secundario</Button>
               <Button
-                variant="secondary"
+                color="caramel"
                 icon={<IconHeartFilled aria-hidden="true" />}
               >
                 Favorito
               </Button>
               <Button
-                variant="secondary"
+                color="caramel"
                 icon={<IconArrowRight aria-hidden="true" />}
                 iconPosition="right"
               >
                 Ver colección
               </Button>
-              <Button variant="secondary" disabled>Deshabilitado</Button>
+              <Button color="caramel" disabled>
+                Deshabilitado
+              </Button>
             </div>
           </div>
 
           <div className="border-b border-charcoal/40 pb-5">
-            <span className="caption text-caramel font-medium !text-left">Outlined · Espresso · rounded-xs</span>
+            <span className="caption text-caramel font-medium !text-left">Outlined · Color Espresso · rounded-xs</span>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <Button variant="outlined">Botón outlined</Button>
+              <Button variant="outlined">
+                Botón outlined
+              </Button>
               <Button
                 variant="outlined"
                 icon={<IconHeartFilled aria-hidden="true" />}
@@ -243,40 +251,48 @@ export const DesignSystemPage: React.FC = () => {
               >
                 Ver colección
               </Button>
-              <Button variant="outlined" disabled>Deshabilitado</Button>
+              <Button variant="outlined" disabled>
+                Deshabilitado
+              </Button>
             </div>
           </div>
 
           <div className="border-b border-charcoal/40 pb-5">
-            <span className="caption text-caramel font-medium !text-left">Outlined · Caramel · rounded-xs</span>
+            <span className="caption text-caramel font-medium !text-left">Outlined · Color Caramel · rounded-xs</span>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <Button variant="outlined-caramel">Botón outlined</Button>
+              <Button variant="outlined" color="caramel">
+                Botón outlined
+              </Button>
               <Button
-                variant="outlined-caramel"
+                variant="outlined"
+                color="caramel"
                 icon={<IconHeartFilled aria-hidden="true" />}
               >
                 Favorito
               </Button>
               <Button
-                variant="outlined-caramel"
+                variant="outlined"
+                color="caramel"
                 icon={<IconArrowRight aria-hidden="true" />}
                 iconPosition="right"
               >
                 Ver colección
               </Button>
-              <Button variant="outlined-caramel" disabled>Deshabilitado</Button>
+              <Button variant="outlined" color="caramel" disabled>
+                Deshabilitado
+              </Button>
             </div>
           </div>
 
           <div>
-            <span className="caption text-caramel font-medium !text-left">Solo icono · Primary, Secondary y Outlined</span>
+            <span className="caption text-caramel font-medium !text-left">Solo icono · Filled Espresso, Filled Caramel, Outlined Espresso y Outlined Caramel</span>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <Button
                 icon={<IconPlus aria-hidden="true" />}
                 aria-label="Agregar"
               />
               <Button
-                variant="secondary"
+                color="caramel"
                 icon={<IconHeartFilled aria-hidden="true" />}
                 aria-label="Favorito"
               />
@@ -291,12 +307,14 @@ export const DesignSystemPage: React.FC = () => {
                 aria-label="Favorito"
               />
               <Button
-                variant="outlined-caramel"
+                variant="outlined"
+                color="caramel"
                 icon={<IconHeartFilled aria-hidden="true" />}
                 aria-label="Favorito"
               />
               <Button
-                variant="outlined-caramel"
+                variant="outlined"
+                color="caramel"
                 icon={<IconHeart aria-hidden="true" />}
                 aria-label="Favorito"
               />
@@ -306,7 +324,8 @@ export const DesignSystemPage: React.FC = () => {
                 disabled
               />
               <Button
-                variant={isLiked ? 'outlined-caramel' : 'outlined'}
+                variant="outlined"
+                color={isLiked ? 'caramel' : undefined}
                 icon={
                   isLiked ? (
                     <IconHeartFilled aria-hidden="true" />
