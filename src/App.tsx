@@ -5,7 +5,7 @@ import { CatalogPage } from './pages/catalog'
 
 function App() {
   return (
-    <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+    <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
       <Routes>
         <Route path="/" element={<IndexPage />} />
         <Route path="/catalogo" element={<CatalogPage />} />
