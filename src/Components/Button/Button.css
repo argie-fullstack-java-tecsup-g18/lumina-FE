@@ -8,20 +8,20 @@
   @apply disabled:pointer-events-none disabled:opacity-50;
 }
 
-.button--filled.button--color-primary {
+.button--filled.button--color-espresso {
   @apply bg-espresso text-warm-white hover:bg-charcoal/95;
 }
 
-.button--filled.button--color-secondary {
+.button--filled.button--color-caramel {
   @apply bg-caramel text-warm-white hover:bg-taupe;
 }
 
-.button--outlined.button--color-primary {
+.button--outlined.button--color-espresso {
   @apply border border-espresso bg-transparent text-espresso;
   @apply hover:bg-charcoal hover:text-warm-white;
 }
 
-.button--outlined.button--color-secondary {
+.button--outlined.button--color-caramel {
   @apply border border-caramel bg-transparent text-caramel;
   @apply hover:bg-greige/90;
 }

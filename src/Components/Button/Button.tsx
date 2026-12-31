@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import './Button.css'
 
 export type ButtonVariant = 'filled' | 'outlined'
-export type ButtonColor = 'primary' | 'secondary'
+export type ButtonColor = 'espresso' | 'caramel'
 export type ButtonIconPosition = 'left' | 'right'
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -14,7 +14,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export const Button = ({
   variant = 'filled',
-  color = 'primary',
+  color = 'espresso',
   icon,
   iconPosition = 'left',
   children,
