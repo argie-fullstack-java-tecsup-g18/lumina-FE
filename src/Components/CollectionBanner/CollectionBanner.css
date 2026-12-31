@@ -3,7 +3,7 @@
 .collection-banner {
   @apply grid w-full grid-cols-1 bg-linen;
   @apply lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)];
-  @apply xl:grid-cols-[minmax(0,4fr)_minmax(0,6fr)];
+  @apply xl:grid-cols-[minmax(0,4fr)_minmax(0,6fr)]  xl:min-h-[64vh];
   @apply 2xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)];
 }
 
