@@ -2,7 +2,8 @@
 
 .benefits-bar {
   @apply relative w-full bg-ivory;
-  @apply px-6 py-12 xl:px-24;
+  @apply px-6 py-12;
+  @apply lg:py-16 xl:py-20 xl:px-24 2xl:py-24;
 }
 
 .benefits-bar::after {
