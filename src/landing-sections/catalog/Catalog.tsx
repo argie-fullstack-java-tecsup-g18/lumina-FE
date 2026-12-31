@@ -157,12 +157,18 @@ const getPrice = (price: CardProductProps['price']): number =>
 export const Catalog = () => {
   const navigate = useNavigate()
   const location = useLocation()
-  const [activeCategories, setActiveCategories] = useState<string[]>([])
-  const [activeJarTypes, setActiveJarTypes] = useState<string[]>([])
+  const [activeCategories, setActiveCategories] = useState<string[]>(() => {
+    const category = new URLSearchParams(location.search).get('categoria')
+    return category && categories.includes(category) ? [category] : []
+  })
+  const [activeJarTypes, setActiveJarTypes] = useState<string[]>(() => {
+    const jarType = new URLSearchParams(location.search).get('frasco')
+    return jarType && jarTypes.includes(jarType) ? [jarType] : []
+  })
   const [sortBy, setSortBy] = useState<SortOption>('none')
   const [searchQuery, setSearchQuery] = useState('')
 
-useEffect(() => {
+  useEffect(() => {
     if (location.pathname === '/catalogo') {
       window.scrollTo(0, 0)
     }

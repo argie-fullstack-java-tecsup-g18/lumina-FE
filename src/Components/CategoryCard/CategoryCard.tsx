@@ -1,3 +1,4 @@
+import type { MouseEvent } from 'react'
 import { IconArrowRight } from '@tabler/icons-react'
 import { Button } from '../Button/Button'
 import './CategoryCard.css'
@@ -31,10 +32,20 @@ export const CategoryCard = ({
     .join(' ')
   // const icon = <i className="fa-solid fa-arrow-right" aria-hidden="true" />
   const icon = <IconArrowRight size={20} aria-hidden="true" />
-  const actionProps = href ? { href } : { onClick: () => onSelect?.(title) }
+  const actionProps = href
+    ? { href }
+    : {
+        onClick: (event: MouseEvent<HTMLButtonElement>) => {
+          event.stopPropagation()
+          onSelect?.(title)
+        },
+      }
 
   return (
-    <article className={classes}>
+    <article
+      className={classes}
+      onClick={!href && onSelect ? () => onSelect(title) : undefined}
+    >
       <div className="category-card__media">
         <img
           src={imageUrl}

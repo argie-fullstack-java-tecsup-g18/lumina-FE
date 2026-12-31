@@ -25,7 +25,10 @@ export const IndexPage: React.FC = () => {
         }
         description="Nuevas velas aromáticas en frasco ámbar pulido, pensadas para acompañar mañanas lentas, pausas y noches en casa."
         ctaLabel="Descubrir colección"
-        onCtaClick={() => navigate('/catalogo')}
+        onCtaClick={() => {
+          const params = new URLSearchParams({ frasco: 'Ámbar pulido' })
+          navigate(`/catalogo?${params.toString()}`)
+        }}
         image="https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798737407/generation/lumina/catalogo/suen%CC%83o-de-cedro_szyjic.avif"
         imageAlt="Vela aromática Lumina Umbral de Luna en frasco ámbar pulido"
       />

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 import { CategoryCard } from '../../Components/CategoryCard/CategoryCard'
 import { Button } from '../../Components/Button/Button'
@@ -33,9 +34,15 @@ const categories = [
 ]
 
 export const Categories = () => {
+  const navigate = useNavigate()
   const gridRef = useRef<HTMLDivElement>(null)
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
+
+  const handleSelect = (title: string) => {
+    const params = new URLSearchParams({ categoria: title })
+    navigate(`/catalogo?${params.toString()}`)
+  }
 
   useEffect(() => {
     const grid = gridRef.current
@@ -89,7 +96,7 @@ export const Categories = () => {
               key={category.title}
               title={category.title}
               imageUrl={category.imageUrl}
-              href="/catalogo"
+              onSelect={handleSelect}
               tone="dark"
               className="categories__card"
             />
