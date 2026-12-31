@@ -26,6 +26,26 @@
   @apply hover:bg-greige/90;
 }
 
+.button--text {
+  @apply bg-transparent;
+}
+
+.button--text.button--with-label {
+  min-width: 0;
+}
+
+.button--text.button--color-warm-white {
+  @apply text-warm-white hover:text-caramel;
+}
+
+.button--text.button--color-espresso {
+  @apply text-espresso hover:text-caramel;
+}
+
+.button--text.button--color-caramel {
+  @apply text-caramel hover:text-taupe;
+}
+
 .button--icon-only {
   @apply size-11 p-0;
 }
