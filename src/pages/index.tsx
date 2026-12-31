@@ -23,7 +23,7 @@ export const IndexPage: React.FC = () => {
         description="Nuevas velas aromáticas en frasco ámbar pulido, pensadas para acompañar mañanas lentas, pausas y noches en casa."
         ctaLabel="Descubrir colección"
         onCtaClick={() => navigate('/catalogo')}
-        image="https://picsum.photos/seed/lumina-ambar-pulido/1200/800"
+        image="https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798732886/generation/lumina/catalogo/ambar-pulido/refugio_ambar_icxk5p.avif"
         imageAlt="Vela aromática Lumina Umbral de Luna en frasco ámbar pulido"
       />
       <Catalog />
