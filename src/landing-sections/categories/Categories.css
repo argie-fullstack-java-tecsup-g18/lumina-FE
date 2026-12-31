@@ -7,6 +7,8 @@
 
 .categories__title {
   @apply text-2xl text-center font-semibold uppercase tracking-wide text-warm-white;
+  /* 38px */
+  @apply md:text-3xl lg:text-[2.375rem];
 }
 
 .categories__carousel {
