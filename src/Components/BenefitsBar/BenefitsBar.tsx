@@ -16,8 +16,8 @@ export interface BenefitsBarProps {
 const DEFAULT_BENEFITS: BenefitItem[] = [
   { id: 'handmade', icon: 'handmade', label: 'Hecho a mano' },
   { id: 'vegan', icon: 'vegan', label: 'Cera vegana' },
-  { id: 'secure', icon: 'secure', label: 'Pago seguro' },
   { id: 'shipping', icon: 'shipping', label: 'Envío rápido' },
+  { id: 'secure', icon: 'secure', label: 'Pago seguro' },
 ]
 
 export const BenefitsBar = ({
