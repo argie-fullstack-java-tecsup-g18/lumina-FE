@@ -4,6 +4,7 @@ import { HeroBanner } from '../landing-sections/hero/HeroBanner'
 import { Catalog } from '../landing-sections/catalog/Catalog'
 import { Categories } from '../landing-sections/categories/Categories'
 import { CollectionBanner } from '../Components/CollectionBanner/CollectionBanner'
+import { BenefitsBar } from '../Components/BenefitsBar/BenefitsBar'
 import { PurchaseInfo } from '../Components/PurchaseInfo/PurchaseInfo'
 
 export const IndexPage: React.FC = () => {
@@ -28,6 +29,7 @@ export const IndexPage: React.FC = () => {
         image="https://res.cloudinary.com/dvvwfb2tr/image/upload/v1798737407/generation/lumina/catalogo/suen%CC%83o-de-cedro_szyjic.avif"
         imageAlt="Vela aromática Lumina Umbral de Luna en frasco ámbar pulido"
       />
+      <BenefitsBar />
       <Catalog />
       <PurchaseInfo
         imageAlt="Velas aromáticas de Lumina encendidas sobre piedra"
