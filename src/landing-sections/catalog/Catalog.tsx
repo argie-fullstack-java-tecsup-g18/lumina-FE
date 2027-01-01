@@ -379,12 +379,14 @@ export const Catalog = () => {
             </div>
 
             {isCatalogPage ? (
-              <Pagination
-                currentPage={safeCurrentPage}
-                totalPages={totalPages}
-                onPageChange={handlePageChange}
-                className="catalog__pagination"
-              />
+              sortedProducts.length >= CATALOG_PAGE_SIZE && (
+                <Pagination
+                  currentPage={safeCurrentPage}
+                  totalPages={totalPages}
+                  onPageChange={handlePageChange}
+                  className="catalog__pagination"
+                />
+              )
             ) : (
               <div className="catalog__bottom">
                 <Button
