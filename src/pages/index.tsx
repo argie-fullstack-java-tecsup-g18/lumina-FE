@@ -8,12 +8,14 @@ import { BenefitsBar } from '../Components/BenefitsBar/BenefitsBar'
 import { PurchaseInfo } from '../Components/PurchaseInfo/PurchaseInfo'
 import { AboutUs } from '../Components/AboutUs/AboutUs'
 import { Footer } from '../Components/Footer/Footer'
+import { PromoBar } from '../Components/PromoBar/PromoBar'
 
 export const IndexPage: React.FC = () => {
   const navigate = useNavigate()
 
   return (
     <main>
+      <PromoBar />
       <HeroBanner />
       <Categories />
       <CollectionBanner
