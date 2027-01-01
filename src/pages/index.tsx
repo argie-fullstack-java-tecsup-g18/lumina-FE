@@ -6,6 +6,8 @@ import { Categories } from '../landing-sections/categories/Categories'
 import { CollectionBanner } from '../Components/CollectionBanner/CollectionBanner'
 import { BenefitsBar } from '../Components/BenefitsBar/BenefitsBar'
 import { PurchaseInfo } from '../Components/PurchaseInfo/PurchaseInfo'
+import { AboutUs } from '../Components/AboutUs/AboutUs'
+import { Footer } from '../Components/Footer/Footer'
 
 export const IndexPage: React.FC = () => {
   const navigate = useNavigate()
@@ -34,9 +36,11 @@ export const IndexPage: React.FC = () => {
       />
       <BenefitsBar />
       <Catalog />
+      <AboutUs />
       <PurchaseInfo
         imageAlt="Velas aromáticas de Lumina encendidas sobre piedra"
       />
+      <Footer />
     </main>
   )
 }
