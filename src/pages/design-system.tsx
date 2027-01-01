@@ -55,7 +55,7 @@ export const DesignSystemPage: React.FC = () => {
           <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
             Paleta de colores
           </span>
-          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+          <h1 className="mt-3 font-fraunces text-3xl font-semibold text-espresso text-left">
             Muestrario de colores
           </h1>
         </header>
@@ -106,7 +106,7 @@ export const DesignSystemPage: React.FC = () => {
           <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
             Headers · Fraunces
           </span>
-          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+          <h1 className="mt-3 font-fraunces text-3xl font-semibold text-espresso text-left">
             Muestrario de Encabezados
           </h1>
         </header>
@@ -149,7 +149,7 @@ export const DesignSystemPage: React.FC = () => {
           <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
             Textos · Plus Jakarta Sans
           </span>
-          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+          <h1 className="mt-3 font-fraunces text-3xl font-semibold text-espresso text-left">
             Muestrario de Subtítulos y Cuerpo
           </h1>
         </header>
@@ -207,7 +207,7 @@ export const DesignSystemPage: React.FC = () => {
           <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
             Botones
           </span>
-          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+          <h1 className="mt-3 font-fraunces text-3xl font-semibold text-espresso text-left">
             Muestrario de Botones
           </h1>
         </header>
@@ -408,7 +408,7 @@ export const DesignSystemPage: React.FC = () => {
           <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
             Chips
           </span>
-          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+          <h1 className="mt-3 font-fraunces text-3xl font-semibold text-espresso text-left">
             Muestrario de Chips
           </h1>
         </header>
@@ -465,7 +465,7 @@ export const DesignSystemPage: React.FC = () => {
           <span className="inline-block rounded bg-espresso px-3 py-1 caption font-semibold text-warm-white text-left">
             Categorías
           </span>
-          <h1 className="mt-3 font-display text-3xl font-semibold text-espresso text-left">
+          <h1 className="mt-3 font-fraunces text-3xl font-semibold text-espresso text-left">
             Muestrario de CategoryCard
           </h1>
         </header>
