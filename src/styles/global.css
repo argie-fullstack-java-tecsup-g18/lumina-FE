@@ -2,36 +2,41 @@
 @import "./fonts.css";
 
 /* ESTILOS BASE - DESIGN SYSTEM */
-html {
-  font-size: 16px; /* 1rem = 16px */
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+@layer base {
+  html {
+    font-size: 16px; /* 1rem = 16px */
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
 
-  /* Line heights */
-  --leading-tight: 1.2;   /* h1, h2 */
-  --leading-normal: 1.5;  /* h3, h4, h5 */
-  --leading-snug: 1.3;    /* h6 */
-}
+    /* Line heights */
+    --leading-tight: 1.2;   /* h1, h2 */
+    --leading-normal: 1.5;  /* h3, h4, h5 */
+    --leading-snug: 1.3;    /* h6 */
+  }
 
-body {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--color-charcoal);
-}
+  body {
+    font-family: var(--font-jakarta);
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--color-charcoal);
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-display);
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-fraunces);
+  }
 }
 
 @theme {
+  /* FONT FAMILIES */
+  --font-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-fraunces: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
   /* FONT SIZES */
   --text-size-subtitle-main: 1.125rem; /* 18px */
   --text-size-subtitle-1: 1rem;        /* 16px */
@@ -54,68 +59,75 @@ h6 {
 }
 
 @utility subtitle-main { /* 1.125rem (18px) */
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta);
   font-weight: 700;
   font-size: var(--text-size-subtitle-main);
   line-height: 1.5;
 }
 
 @utility subtitle-1 { /* 1rem (16px) */
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta);
   font-weight: 700;
   font-size: var(--text-size-subtitle-1);
   line-height: 1.5;
 }
 
 @utility subtitle-2 { /* 1rem (16px) */
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta);
   font-weight: 600;
   font-size: var(--text-size-subtitle-2);
   line-height: 1.5;
 }
 
 @utility subtitle-3 { /* 0.875rem (14px) */
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta);
   font-weight: 600;
   font-size: var(--text-size-subtitle-3);
   line-height: 1.5;
 }
 
 @utility body-1 { /* 1rem (16px) */
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta);
   font-weight: 400;
   font-size: var(--text-size-body-1);
   line-height: 1.5;
 }
 
 @utility body-2 { /* 0.875rem (14px) */
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta);
   font-weight: 400;
   font-size: var(--text-size-body-2);
   line-height: 1.5;
 }
 
 @utility text-button { /* 14px y md:16px */
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta);
   font-weight: 500;
   line-height: 1.5;
   @apply text-sm md:text-base;
 }
 
 @utility caption { /* 0.75rem (12px) */
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta);
   font-weight: 400;
   font-size: var(--text-size-caption);
   line-height: 1.5;
 }
 
 @utility overline { /* 0.75rem (12px) */
-  font-family: var(--font-sans);
+  font-family: var(--font-jakarta);
   font-weight: 500;
   font-size: var(--text-size-overline);
   line-height: 1.5;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+@utility page-title {
+  @apply font-fraunces text-espresso;
+  @apply text-4xl md:text-[2.5rem] lg:text-[3rem];
+  line-height: var(--leading-tight);
+  margin: 0;
 }
 
 /* ------ Headings ------  */
