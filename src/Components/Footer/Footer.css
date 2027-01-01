@@ -30,7 +30,7 @@
 
 .site-footer__text {
   @apply m-0 text-warm-white/90;
-  font-family: var(--font-display);
+  @apply font-fraunces;
   font-size: var(--text-size-body-2);
   line-height: 1.5;
 }
@@ -65,5 +65,5 @@
 }
 
 .site-footer__copyright {
-  @apply caption m-0 font-semibold text-warm-white;
+  @apply caption m-0 font-normal text-warm-white;
 }

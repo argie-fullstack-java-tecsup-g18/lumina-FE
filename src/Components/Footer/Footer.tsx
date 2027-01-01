@@ -1,11 +1,5 @@
 import { Link } from 'react-router-dom'
-import {
-  IconBrandFacebook,
-  IconBrandInstagram,
-  IconBrandTiktok,
-} from '@tabler/icons-react'
-import { Button } from '../Button/Button'
-import logoLumina from '../../assets/images/lumina-light-logo.svg'
+import logoLumina from '../../assets/images/lumina-light-logo.avif'
 import footerVector from '../../assets/images/vector-footer.svg'
 import './Footer.css'
 
@@ -35,12 +29,6 @@ const DEFAULT_HELP_LINKS: FooterLinkItem[] = [
   { label: 'Preguntas frecuentes', href: '#faq' },
 ]
 
-const SOCIAL_LINKS = [
-  { label: 'Facebook', href: '#facebook', icon: IconBrandFacebook },
-  { label: 'Instagram', href: '#instagram', icon: IconBrandInstagram },
-  { label: 'TikTok', href: '#tiktok', icon: IconBrandTiktok },
-]
-
 const FooterLink = ({ link }: { link: FooterLinkItem }) => {
   if (link.href.startsWith('/')) {
     return (
@@ -57,13 +45,15 @@ const FooterLink = ({ link }: { link: FooterLinkItem }) => {
   )
 }
 
+const currentYear = new Date().getFullYear()
+
 export const Footer = ({
   logoUrl = logoLumina,
   tagline = 'Enciende la calma, ilumina tu esencia.',
   exploreLinks = DEFAULT_EXPLORE_LINKS,
   helpLinks = DEFAULT_HELP_LINKS,
   backgroundVectorUrl = footerVector,
-  copyrightText = '© 2026 Lumina. Todos los derechos reservados.',
+  copyrightText = `© ${currentYear} Lumina. Todos los derechos reservados.`,
   className,
 }: FooterProps) => {
   const classes = ['site-footer', className].filter(Boolean).join(' ')
@@ -80,30 +70,6 @@ export const Footer = ({
           </Link>
 
           <p className="site-footer__text">{tagline}</p>
-
-          <div className="site-footer__social">
-            {SOCIAL_LINKS.map((social) => {
-              const IconComponent = social.icon
-
-              return (
-                <Button
-                  key={social.label}
-                  variant="text"
-                  color="warm-white"
-                  href={social.href}
-                  aria-label={social.label}
-                  className="site-footer__social-link"
-                  icon={
-                    <IconComponent
-                      size={22}
-                      stroke={1.7}
-                      aria-hidden="true"
-                    />
-                  }
-                />
-              )
-            })}
-          </div>
         </div>
 
         <nav className="site-footer__nav" aria-label="Explora">
