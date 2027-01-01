@@ -1,7 +1,7 @@
 @reference "../../styles/global.css";
 
 .about {
-  @apply bg-warm-white px-6 py-16 text-espresso;
+  @apply bg-ivory px-6 py-16 text-espresso;
   @apply xl:px-24;
 }
 
@@ -15,10 +15,6 @@
   @apply text-left;
 }
 
-.about__title {
-  @apply m-0 text-espresso;
-}
-
 .about__purpose {
   @apply grid w-full grid-cols-1 items-center gap-7;
   @apply md:grid-cols-2 md:gap-8;
@@ -30,13 +26,12 @@
 }
 
 .about__subtitle {
-  @apply m-0 mb-3 text-2xl font-bold text-espresso md:text-3xl;
-  font-family: var(--font-display);
+  @apply m-0 mb-3 text-2xl text-espresso md:text-3xl;
+  @apply font-fraunces;
 }
 
 .about__paragraph {
-  @apply body-1 m-0 text-justify text-charcoal;
-  line-height: 1.7;
+  @apply body-1 m-0 text-justify text-charcoal leading-7;
 }
 
 .about__logo-block {
@@ -53,9 +48,6 @@
 
 .about__slogan {
   @apply relative z-[1] m-0 mt-2 text-center text-espresso md:mt-3;
-  font-family: var(--font-display);
-  font-size: var(--text-size-body-2);
-  line-height: 1.5;
 }
 
 .about__history {
@@ -92,6 +84,5 @@
 }
 
 .about__history-highlight {
-  @apply m-0 mt-3 text-left text-xl font-normal text-caramel;
-  font-family: var(--font-display);
+  @apply m-0 mt-3 text-left text-xl font-normal text-caramel font-fraunces;
 }

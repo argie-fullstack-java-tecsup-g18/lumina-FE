@@ -21,7 +21,7 @@ export const AboutUs = ({
     <section id="nosotros" className="about" aria-labelledby="about-title">
       <div className="about__inner">
         <header className="about__header">
-          <h2 id="about-title" className="about__title">
+          <h2 id="about-title" className="page-title">
             Conoce un poco más de Lumina
           </h2>
         </header>
@@ -45,9 +45,9 @@ export const AboutUs = ({
               loading="lazy"
               className="about__logo-img"
             />
-            <p className="about__slogan">
+            <h6 className="about__slogan">
               Enciende la calma, ilumina tu esencia.
-            </p>
+            </h6>
           </div>
 
           <div className="about__text-block">
