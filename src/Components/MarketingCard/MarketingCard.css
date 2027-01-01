@@ -19,7 +19,7 @@
 
 .marketing-card__title {
   @apply text-espresso;
-  font-family: var(--font-display);
+  @apply font-fraunces;
   font-size: 2rem;
   font-weight: 600;
   line-height: 1.15;
