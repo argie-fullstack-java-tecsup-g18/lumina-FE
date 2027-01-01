@@ -82,3 +82,7 @@
 .card-product__actions {
   @apply flex items-center gap-2;
 }
+
+.card-product--clickable {
+  @apply cursor-pointer;
+}

@@ -4,6 +4,7 @@ import { Button } from '../Button/Button'
 import './CardProduct.css'
 
 export interface CardProductProps {
+  id?: string
   image: string
   imageAlt?: string
   name: string
@@ -13,6 +14,7 @@ export interface CardProductProps {
   stock?: number
   price?: number | string
   tag?: string
+  onSelect?: (id: string) => void
 }
 
 const priceFormatter = new Intl.NumberFormat('es-PE', {
@@ -26,6 +28,7 @@ const formatPrice = (price: CardProductProps['price']): string => {
 }
 
 export const CardProduct = ({
+  id,
   image,
   imageAlt = '',
   name,
@@ -35,11 +38,22 @@ export const CardProduct = ({
   stock,
   price,
   tag,
+  onSelect,
 }: CardProductProps) => {
   const [isFavorite, setIsFavorite] = useState(false)
+  const isClickable = Boolean(onSelect && id)
+  const classes = ['card-product', isClickable && 'card-product--clickable']
+    .filter(Boolean)
+    .join(' ')
+  const handleSelect = () => {
+    if (id) onSelect?.(id)
+  }
 
   return (
-    <article className="card-product">
+    <article
+      className={classes}
+      onClick={isClickable ? handleSelect : undefined}
+    >
       <div className="group card-product__media">
         <img
           src={image}
@@ -101,11 +115,15 @@ export const CardProduct = ({
                 isFavorite ? 'Quitar de favoritos' : 'Agregar a favoritos'
               }
               aria-pressed={isFavorite}
-              onClick={() => setIsFavorite((favorite) => !favorite)}
+              onClick={(event) => {
+                event.stopPropagation()
+                setIsFavorite((favorite) => !favorite)
+              }}
             />
             <Button
               icon={<IconShoppingCartFilled aria-hidden="true" />}
               aria-label="Agregar al carrito"
+              onClick={(event) => event.stopPropagation()}
             />
           </div>
         </div>
