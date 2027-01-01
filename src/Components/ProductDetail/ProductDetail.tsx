@@ -185,7 +185,7 @@ export const ProductDetail = ({
           <div className="product-detail__info">
             <div className="product-detail__details">
               <div className="product-detail__title-row">
-                <h1 className="product-detail__title">{product.name}</h1>
+                <h3 className="product-detail__title">{product.name}</h3>
 
                 <Button
                   variant="text"

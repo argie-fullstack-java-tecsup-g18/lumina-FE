@@ -111,8 +111,7 @@
 }
 
 .product-detail__title {
-  @apply m-0 text-[1.75rem] font-bold text-espresso lg:text-[2rem];
-  font-family: var(--font-display);
+  @apply font-fraunces;
   line-height: var(--leading-tight);
 }
 
@@ -155,7 +154,7 @@
 
 .product-detail__price {
   @apply text-2xl font-semibold text-charcoal lg:text-[1.8rem];
-  font-family: var(--font-display);
+  @apply font-fraunces;
 }
 
 .product-detail .product-detail__add-btn.button {
