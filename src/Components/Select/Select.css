@@ -4,18 +4,43 @@
   @apply relative shrink-0;
 }
 
-.select__select {
-  @apply body-1 h-12 w-full cursor-pointer appearance-none rounded border border-caramel bg-transparent px-3.5 pr-10 text-espresso transition-colors;
+.select__trigger {
+  @apply body-1 flex h-12 w-full cursor-pointer items-center justify-between gap-2 rounded border border-caramel bg-transparent px-3.5 text-left text-espresso transition-colors;
   @apply hover:border-espresso;
   @apply focus:border-caramel focus:outline-none focus:ring-1 focus:ring-caramel;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='%23594a42'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  background-size: 1.25rem;
+  @apply disabled:pointer-events-none disabled:opacity-50;
+}
+
+.select__value {
+  @apply min-w-0 truncate;
+}
+
+.select__chevron {
+  @apply shrink-0 text-taupe transition-transform duration-200;
+}
+
+.select__trigger--open .select__chevron {
+  @apply rotate-180;
 }
 
 .select__label {
   @apply pointer-events-none absolute left-3 top-0 origin-left -translate-y-1/2 scale-75;
   @apply bg-ivory px-1 text-base text-warm-gray transition-colors duration-150;
   @apply peer-focus:text-caramel;
+}
+
+.select__menu {
+  @apply absolute left-0 top-[calc(100%+0.5rem)] z-20 grid max-h-60 w-full min-w-44 gap-0.5 overflow-y-auto rounded-xs border border-greige bg-warm-white p-0.5;
+  @apply shadow-[0_8px_24px_rgba(0,0,0,0.12)];
+}
+
+.select__option {
+  @apply body-2 block w-full cursor-pointer rounded-xs border-0 bg-transparent px-3 py-2 text-left font-medium text-espresso transition-colors;
+  @apply hover:bg-greige;
+  @apply focus-visible:bg-greige focus-visible:outline-none;
+  @apply disabled:pointer-events-none disabled:opacity-50;
+}
+
+.select__option--selected {
+  @apply bg-linen;
 }
