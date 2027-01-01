@@ -9,6 +9,8 @@ import type { CardProductProps } from '../../Components/CardProduct/CardProducts
 import { EmptyCatalog } from '../../Components/EmptyCatalog/EmptyCatalog'
 import { MarketingCard } from '../../Components/MarketingCard/MarketingCard'
 import { Pagination } from '../../Components/Pagination/Pagination'
+import { useCart } from '../../Components/Cart/useCart'
+import { useFavorites } from '../../Components/Favorites/useFavorites'
 import luminaLogo from '../../assets/images/rebrand-lumina-logo.avif'
 import luminaJars from '../../assets/images/lumina-jars.avif'
 import { CatalogFilters } from './CatalogFilters'
@@ -26,6 +28,8 @@ const LANDING_PAGE_SIZE = 6
 export const Catalog = () => {
   const navigate = useNavigate()
   const location = useLocation()
+  const { addItem } = useCart()
+  const { isFavorite, toggleFavorite } = useFavorites()
   const productsRef = useRef<HTMLDivElement>(null)
   const isCatalogPage = location.pathname === '/catalogo'
   const [activeCategories, setActiveCategories] = useState<string[]>(() => {
@@ -133,9 +137,7 @@ export const Catalog = () => {
       <div className="catalog__inner">
         <header className="catalog__header">
           <span className="catalog__overline">Catálogo</span>
-          <h2 className="catalog__title">
-            Velas que acompañan tu calma
-          </h2>
+          <h2 className="page-title">Velas que acompañan tu calma</h2>
           <p className="catalog__text">
             Aromas artesanales elaborados en pequeños lotes para iluminar
             cada rincón de tu hogar.
@@ -240,6 +242,9 @@ export const Catalog = () => {
                     price={product.price}
                     tag={product.tag}
                     onSelect={(id) => navigate(`/producto/${id}`)}
+                    onAddToCart={() => addItem(product)}
+                    isFavorite={isFavorite(product.id)}
+                    onToggleFavorite={toggleFavorite}
                   />
                 ))
               )}

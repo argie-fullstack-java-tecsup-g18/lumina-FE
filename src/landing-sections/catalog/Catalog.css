@@ -17,10 +17,6 @@
   @apply overline text-sm text-caramel;
 }
 
-.catalog__title {
-  @apply text-espresso;
-}
-
 .catalog__text {
   @apply body-1 text-charcoal;
 }
