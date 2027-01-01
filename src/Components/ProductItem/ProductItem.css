@@ -1,0 +1,92 @@
+@reference "../../styles/global.css";
+
+.product-item {
+  @apply grid grid-cols-12 items-center gap-4 rounded-xs border border-greige bg-warm-white p-4;
+  @apply transition-[opacity,transform] duration-300 ease-out;
+}
+
+.product-item--fade-out {
+  @apply pointer-events-none translate-x-6 opacity-0;
+}
+
+.product-item--fade-in {
+  @apply translate-y-3 opacity-0;
+  animation: product-item-fade-in 0.5s ease forwards;
+}
+
+@keyframes product-item-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.product-item__media {
+  @apply col-span-12 text-center;
+  @apply md:col-span-3;
+  @apply lg:col-span-2;
+}
+
+.product-item__link {
+  @apply inline-block cursor-pointer text-inherit no-underline;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
+}
+
+.product-item__image {
+  @apply block h-[200px] w-full rounded-xs bg-linen object-cover;
+  @apply md:aspect-square md:w-full md:h-auto;
+}
+
+.product-item__info {
+  @apply col-span-12;
+  @apply md:col-span-4;
+  @apply lg:col-span-4;
+}
+
+.product-item__title {
+  @apply mb-2 text-[1.35rem] font-normal leading-tight text-espresso;
+  @apply font-fraunces;
+}
+
+.product-item__specs {
+  @apply m-0 flex list-none flex-col gap-1 p-0;
+}
+
+.product-item__spec {
+  @apply body-2 flex flex-wrap gap-1 text-charcoal;
+}
+
+.product-item__spec-label {
+  @apply font-semibold text-espresso;
+}
+
+.product-item__quantity {
+  @apply col-span-4 flex items-center justify-start gap-1;
+  @apply md:col-span-2 md:justify-center;
+  @apply lg:col-span-2;
+}
+
+.product-item__quantity-value {
+  @apply min-w-6 text-center text-[1.1rem] font-semibold text-espresso;
+}
+
+.product-item__quantity-button.button {
+  @apply size-9;
+}
+
+.product-item__price {
+  @apply col-span-6 text-left text-[1.4rem] font-normal text-espresso;
+  @apply md:col-span-2 md:text-center;
+  @apply lg:col-span-3;
+  @apply font-fraunces;
+}
+
+.product-item__actions {
+  @apply col-span-2 flex items-center justify-center;
+  @apply md:col-span-1;
+  @apply lg:col-span-1;
+}
+
+.product-item__delete-button.button {
+  @apply size-9;
+}
