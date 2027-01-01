@@ -1,0 +1,18 @@
+@reference "../../styles/global.css";
+
+.empty-state {
+  @apply mx-auto flex w-full flex-col items-center gap-4;
+  @apply rounded-xs border border-dashed border-taupe bg-warm-white p-10 text-center;
+}
+
+.empty-state__icon {
+  @apply text-espresso;
+}
+
+.empty-state__title {
+  @apply m-0 text-xl font-bold leading-tight text-espresso font-fraunces;
+}
+
+.empty-state__text {
+  @apply body-1 m-0 text-charcoal;
+}
