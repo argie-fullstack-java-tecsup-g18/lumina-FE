@@ -1,0 +1,85 @@
+@reference "../../styles/global.css";
+
+.favorite-item {
+  @apply grid grid-cols-12 items-center gap-4 rounded-xs border border-greige bg-warm-white p-4;
+  @apply transition-[opacity,transform] duration-300 ease-out;
+}
+
+.favorite-item--fade-out {
+  @apply pointer-events-none translate-x-6 opacity-0;
+}
+
+.favorite-item--fade-in {
+  @apply translate-y-3 opacity-0;
+  animation: favorite-item-fade-in 0.5s ease forwards;
+}
+
+@keyframes favorite-item-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.favorite-item__media {
+  @apply col-span-12 text-center;
+  @apply md:col-span-3;
+  @apply lg:col-span-2;
+}
+
+.favorite-item__link {
+  @apply inline-block cursor-pointer text-inherit no-underline;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
+}
+
+.favorite-item__image {
+  @apply block h-[200px] w-full rounded-xs bg-linen object-cover;
+  @apply md:aspect-square md:h-auto md:max-w-[130px];
+}
+
+.favorite-item__info {
+  @apply col-span-12;
+  @apply md:col-span-5;
+  @apply lg:col-span-6;
+}
+
+.favorite-item__title {
+  @apply mb-2 text-[1.35rem] font-bold leading-tight text-espresso;
+  @apply font-fraunces;
+}
+
+.favorite-item__specs {
+  @apply m-0 flex list-none flex-col gap-1 p-0;
+}
+
+.favorite-item__spec {
+  @apply body-2 flex flex-wrap gap-1 text-charcoal;
+}
+
+.favorite-item__spec-label {
+  @apply font-semibold text-espresso;
+}
+
+.favorite-item__spec-value--price {
+  @apply font-semibold text-espresso;
+}
+
+.favorite-item__actions {
+  @apply col-span-12 flex items-center gap-3;
+  @apply md:col-span-4 md:justify-end;
+}
+
+.favorite-item__add.button {
+  @apply w-full;
+  min-width: 0;
+}
+
+.favorite-item__remove.button {
+  @apply size-9;
+}
+
+@media (min-width: 768px) {
+  .favorite-item__add.button {
+    @apply w-auto;
+  }
+}
