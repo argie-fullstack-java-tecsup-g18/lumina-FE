@@ -1,0 +1,71 @@
+@reference "../../styles/global.css";
+
+.toast {
+  @apply fixed top-[25px] right-[25px] z-[9999] w-[340px] max-w-[calc(100%-30px)];
+  @apply rounded-xs border border-greige bg-ivory p-[18px] text-espresso;
+  @apply shadow-[0_8px_25px_rgba(39,28,22,0.16)];
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(30px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.toast--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.toast__header {
+  @apply mb-4 flex items-center gap-[9px];
+}
+
+.toast__icon {
+  @apply inline-flex shrink-0 items-center justify-center text-caramel;
+}
+
+.toast__title {
+  @apply text-button flex-1 text-espresso;
+}
+
+.toast__close.button {
+  @apply size-8;
+}
+
+.toast__content {
+  @apply mb-4 flex items-center gap-[13px];
+}
+
+.toast__image {
+  @apply size-[65px] shrink-0 rounded-xs bg-linen object-cover;
+}
+
+.toast__info {
+  @apply min-w-0;
+}
+
+.toast__name {
+  @apply body-1 block text-espresso;
+}
+
+.toast__message {
+  @apply caption m-0 mt-1 text-charcoal;
+}
+
+.toast__cta.button {
+  @apply w-full;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .toast {
+    top: 15px;
+    right: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    transition: none;
+  }
+}
