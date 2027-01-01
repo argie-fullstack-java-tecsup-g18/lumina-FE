@@ -1,0 +1,5 @@
+@reference "../../styles/global.css";
+
+.promo-bar {
+  @apply body-2 bg-greige px-4 py-2.5 text-center text-espresso;
+}
