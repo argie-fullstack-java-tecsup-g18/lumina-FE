@@ -11,6 +11,11 @@
 
 .card-product__media {
   @apply relative h-72 w-full shrink-0 overflow-hidden bg-linen;
+  @apply cursor-pointer;
+}
+
+.card-product__media:not(.card-product__media--clickable) {
+  cursor: default;
 }
 
 .card-product__image {
@@ -75,7 +80,7 @@
 }
 
 .card-product__price {
-  font-family: var(--font-display);
+  @apply font-fraunces;
   @apply text-charcoal text-2xl font-semibold;
 }
 
@@ -83,6 +88,6 @@
   @apply flex items-center gap-2;
 }
 
-.card-product--clickable {
-  @apply cursor-pointer;
+.card-product__favorite-filled .button__icon {
+  @apply text-espresso;
 }

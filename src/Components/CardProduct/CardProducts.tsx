@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { IconHeart, IconHeartFilled, IconShoppingCartFilled } from '@tabler/icons-react'
 import { Button } from '../Button/Button'
 import './CardProduct.css'
@@ -15,6 +14,9 @@ export interface CardProductProps {
   price?: number | string
   tag?: string
   onSelect?: (id: string) => void
+  onAddToCart?: () => void
+  isFavorite?: boolean
+  onToggleFavorite?: (id: string) => void
 }
 
 const priceFormatter = new Intl.NumberFormat('es-PE', {
@@ -39,22 +41,21 @@ export const CardProduct = ({
   price,
   tag,
   onSelect,
+  onAddToCart,
+  isFavorite = false,
+  onToggleFavorite,
 }: CardProductProps) => {
-  const [isFavorite, setIsFavorite] = useState(false)
   const isClickable = Boolean(onSelect && id)
-  const classes = ['card-product', isClickable && 'card-product--clickable']
-    .filter(Boolean)
-    .join(' ')
   const handleSelect = () => {
     if (id) onSelect?.(id)
   }
 
   return (
-    <article
-      className={classes}
-      onClick={isClickable ? handleSelect : undefined}
-    >
-      <div className="group card-product__media">
+    <article className="card-product">
+      <div
+        className={`group card-product__media ${isClickable ? 'card-product__media--clickable' : ''}`}
+        onClick={isClickable ? handleSelect : undefined}
+      >
         <img
           src={image}
           alt={imageAlt || name}
@@ -104,6 +105,7 @@ export const CardProduct = ({
           <div className="card-product__actions">
             <Button
               color="caramel"
+              className={isFavorite ? 'card-product__favorite-filled' : undefined}
               icon={
                 isFavorite ? (
                   <IconHeartFilled aria-hidden="true" />
@@ -117,13 +119,16 @@ export const CardProduct = ({
               aria-pressed={isFavorite}
               onClick={(event) => {
                 event.stopPropagation()
-                setIsFavorite((favorite) => !favorite)
+                if (id) onToggleFavorite?.(id)
               }}
             />
             <Button
               icon={<IconShoppingCartFilled aria-hidden="true" />}
               aria-label="Agregar al carrito"
-              onClick={(event) => event.stopPropagation()}
+              onClick={(event) => {
+                event.stopPropagation()
+                onAddToCart?.()
+              }}
             />
           </div>
         </div>
