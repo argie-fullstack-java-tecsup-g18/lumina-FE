@@ -1,0 +1,97 @@
+@reference "../../styles/global.css";
+
+.about {
+  @apply bg-warm-white px-6 py-16 text-espresso;
+  @apply xl:px-24;
+}
+
+.about__inner {
+  @apply mx-auto flex w-full max-w-7xl flex-col gap-12;
+  @apply md:gap-14;
+  @apply lg:gap-16;
+}
+
+.about__header {
+  @apply text-left;
+}
+
+.about__title {
+  @apply m-0 text-espresso;
+}
+
+.about__purpose {
+  @apply grid w-full grid-cols-1 items-center gap-7;
+  @apply md:grid-cols-2 md:gap-8;
+  @apply lg:grid-cols-3;
+}
+
+.about__text-block {
+  @apply w-full text-left;
+}
+
+.about__subtitle {
+  @apply m-0 mb-3 text-2xl font-bold text-espresso md:text-3xl;
+  font-family: var(--font-display);
+}
+
+.about__paragraph {
+  @apply body-1 m-0 text-justify text-charcoal;
+  line-height: 1.7;
+}
+
+.about__logo-block {
+  @apply flex flex-col items-center justify-center text-center;
+  @apply md:col-span-2 md:row-start-2;
+  @apply lg:col-span-1 lg:row-start-auto;
+}
+
+.about__logo-img {
+  @apply block h-auto w-full max-w-[220px] object-contain;
+  @apply md:max-w-[260px];
+  @apply lg:max-w-[300px];
+}
+
+.about__slogan {
+  @apply relative z-[1] m-0 mt-2 text-center text-espresso md:mt-3;
+  font-family: var(--font-display);
+  font-size: var(--text-size-body-2);
+  line-height: 1.5;
+}
+
+.about__history {
+  @apply flex w-full flex-col gap-6 text-left;
+}
+
+.about__history-top {
+  @apply grid grid-cols-1 items-center gap-6;
+  @apply lg:grid-cols-2 lg:gap-12;
+}
+
+.about__history-media {
+  @apply grid grid-cols-1 items-center gap-4;
+  @apply sm:grid-cols-12;
+}
+
+.about__history-img {
+  @apply block h-auto w-full object-cover shadow-sm;
+}
+
+.about__history-img--primary {
+  @apply rounded-tl-[40px] rounded-tr-[10px] rounded-br-[40px] rounded-bl-[10px];
+  @apply sm:col-span-7;
+}
+
+.about__history-img--secondary {
+  @apply rounded-tl-[10px] rounded-tr-[40px] rounded-br-[10px] rounded-bl-[40px];
+  @apply sm:col-span-5;
+}
+
+.about__history-intro,
+.about__history-bottom {
+  @apply flex flex-col gap-2;
+}
+
+.about__history-highlight {
+  @apply m-0 mt-3 text-left text-xl font-normal text-caramel;
+  font-family: var(--font-display);
+}
