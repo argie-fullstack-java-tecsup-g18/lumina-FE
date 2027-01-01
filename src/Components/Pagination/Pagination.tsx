@@ -55,7 +55,7 @@ export const Pagination = ({
   siblingCount = 1,
   className,
 }: PaginationProps) => {
-  if (totalPages <= 1) return null
+  if (totalPages < 1) return null
 
   const items = getPaginationItems(currentPage, totalPages, siblingCount)
   const isFirst = currentPage <= 1
