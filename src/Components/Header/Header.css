@@ -1,32 +1,186 @@
 @reference "../../styles/global.css";
 
 .header {
-  @apply flex items-center justify-between px-6 py-6;
-  @apply md:px-24;
+  @apply relative z-10;
+  @apply transition-[background-color,box-shadow] duration-300 ease-out;
 }
 
 .header--absolute {
-  @apply absolute inset-x-0 top-0 z-10;
+  @apply absolute inset-x-0 top-0;
+}
+
+.header__inner {
+  @apply mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-6 gap-y-2;
+  @apply px-[clamp(1rem,3vw,2.5rem)] py-[0.8rem];
 }
 
 .header__logo-link {
-  @apply block;
+  @apply inline-block leading-none text-espresso;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
 }
 
 .header__logo-img {
-  @apply h-8 w-auto object-contain;
+  @apply block h-9 w-auto;
+}
+
+.header__toggle {
+  @apply grid size-11 cursor-pointer place-items-center rounded-xs border-0 bg-transparent p-0 text-espresso;
+  @apply transition-colors duration-200 hover:text-caramel;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
+  @apply lg:hidden;
+}
+
+.header__menu {
+  @apply hidden basis-full flex-col gap-3 pt-2 pb-3;
+  @apply lg:flex lg:flex-1 lg:basis-auto lg:flex-row lg:items-center lg:justify-end lg:gap-4 lg:pt-0 lg:pb-0;
+}
+
+.header__menu--open {
+  @apply flex;
 }
 
 .header__nav {
-  @apply hidden items-center gap-8;
-  @apply md:flex;
+  @apply flex flex-col items-start gap-1;
+  @apply lg:flex-row lg:items-center lg:gap-1;
 }
 
 .header__link {
-  @apply text-base font-medium transition-colors;
-  color: var(--color-espresso);
+  @apply overline relative isolate inline-block rounded-xs px-[1.05rem] py-[0.65rem];
+  @apply text-espresso no-underline transition-transform duration-200;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
 }
 
-.header__link:hover {
-  color: var(--color-caramel);
+.header__link::before,
+.header__action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--color-greige);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header__link:hover::before,
+.header__link:focus-visible::before,
+.header__action:hover::before,
+.header__action:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.header__link:active,
+.header__action:active {
+  transform: scale(0.94);
+}
+
+.header__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.25rem;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background-color: currentColor;
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.header__link--active::after {
+  transform: translateX(-50%) scale(1);
+}
+
+@media (max-width: 1023.98px) {
+  .header__link::after {
+    left: auto;
+    right: 0.55rem;
+    bottom: 50%;
+    transform: translateY(50%) scale(0);
+  }
+
+  .header__link--active::after {
+    transform: translateY(50%) scale(1);
+  }
+}
+
+.header__actions {
+  @apply flex items-center gap-1;
+}
+
+.header__action {
+  @apply relative isolate grid size-11 cursor-pointer place-items-center rounded-xs border-0 bg-transparent p-0;
+  @apply text-espresso no-underline transition-transform duration-200;
+  @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-caramel;
+}
+
+.header__action--account {
+  @apply flex size-11 items-center justify-center gap-2 rounded-xs p-0;
+}
+
+.header__action--account-named {
+  @apply w-auto min-w-11 px-4;
+}
+
+.header__account {
+  @apply relative;
+}
+
+.header__account-name {
+  @apply body-2 whitespace-nowrap font-semibold text-espresso;
+}
+
+.header__account-menu {
+  @apply absolute right-0 top-[calc(100%+0.5rem)] z-20 m-0 grid min-w-44 list-none gap-0.5 rounded-xs border border-greige bg-warm-white p-0.5;
+  @apply shadow-[0_8px_24px_rgba(0,0,0,0.12)];
+}
+
+.header__account-item {
+  @apply body-2 block rounded-xs px-3 py-2 font-medium text-espresso no-underline transition-colors;
+  @apply hover:bg-greige;
+}
+
+.header__cart-badge {
+  @apply pointer-events-none absolute -top-1 -right-1 z-10 inline-flex h-[1.15rem] min-w-[1.15rem] items-center justify-center rounded-full px-1;
+  @apply bg-caramel text-[0.65rem] font-semibold leading-none text-warm-white;
+}
+
+@media (max-width: 1023.98px) {
+  .header--menu-open {
+    @apply bg-ivory shadow-[0_8px_24px_rgba(39,28,22,0.12)];
+  }
+
+  .header__menu--open {
+    animation: header-menu-reveal 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .header__account-menu {
+    @apply left-0 right-auto;
+  }
+}
+
+@keyframes header-menu-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .header__link,
+  .header__action,
+  .header__link::before,
+  .header__action::before,
+  .header__link::after,
+  .header__toggle,
+  .header__menu--open {
+    transition: none;
+    animation: none;
+  }
 }
