@@ -3,6 +3,7 @@ import heroBackground from '../../assets/images/hero-banner.avif'
 import heroLogo from '../../assets/images/rebrand-lumina-logo.avif'
 import { Header } from '../../Components/Header/Header'
 import { Button } from '../../Components/Button/Button'
+import { useNavigate } from 'react-router-dom'
 
 // OJO NO BORRAR!!!
 // const getRandomHeroImage = () => {
@@ -11,6 +12,13 @@ import { Button } from '../../Components/Button/Button'
 // }
 
 export const HeroBanner = () => {
+  const navigate = useNavigate()
+
+  const handleGoToCatalog = () => {
+    navigate('/catalogo')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <section className="hero-banner">
       <Header absolute />
@@ -36,11 +44,7 @@ export const HeroBanner = () => {
             Velas aromáticas artesanales <br /> para tu bienestar.
           </p>
           <div className="hero-banner__actions">
-            <Button
-              onClick={() => {
-                window.location.hash = 'catalog'
-              }}
-            >
+            <Button onClick={handleGoToCatalog}>
               Explorar catálogo
             </Button>
           </div>
