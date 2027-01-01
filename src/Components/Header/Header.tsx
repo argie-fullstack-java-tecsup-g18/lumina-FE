@@ -4,7 +4,7 @@ import './Header.css'
 
 const navLinks = [
   { to: '/catalogo', label: 'Catálogo' },
-  { to: '#nosotros', label: 'Nosotros' },
+  { to: '/nosotros', label: 'Nosotros' },
   { to: '#contacto', label: 'Contacto' },
 ]
 
