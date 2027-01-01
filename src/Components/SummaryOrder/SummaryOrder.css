@@ -1,0 +1,89 @@
+@reference "../../styles/global.css";
+
+.summary-order {
+  @apply rounded-xs border border-greige bg-warm-white p-6 text-espresso;
+}
+
+.summary-order__title {
+  @apply m-0 mb-5 text-[1.35rem] font-normal leading-tight text-espresso;
+  @apply font-fraunces;
+}
+
+.summary-order__row {
+  @apply mb-2 flex items-center justify-between gap-4;
+}
+
+.summary-order__label {
+  @apply body-2 text-charcoal;
+}
+
+.summary-order__label--discount {
+  @apply font-semibold text-caramel;
+}
+
+.summary-order__value {
+  @apply body-2 whitespace-nowrap text-right font-semibold text-espresso;
+}
+
+.summary-order__divider {
+  @apply my-4 border-0 border-t border-greige;
+}
+
+.summary-order__total {
+  @apply flex items-center justify-between gap-4;
+}
+
+.summary-order__total-label {
+  @apply subtitle-1 text-espresso;
+}
+
+.summary-order__total-value {
+  @apply whitespace-nowrap text-2xl font-semibold text-espresso;
+  @apply font-fraunces;
+}
+
+.summary-order__coupon {
+  @apply my-5;
+}
+
+.summary-order__coupon-form {
+  @apply flex flex-col gap-2;
+}
+
+.summary-order__coupon-label {
+  @apply body-2 mb-1 flex items-center gap-2 font-semibold text-taupe;
+}
+
+.summary-order__coupon-controls {
+  @apply flex flex-col gap-2;
+  @apply sm:flex-row;
+}
+
+.summary-order__coupon-input .textfield__input::placeholder {
+  color: var(--color-warm-gray);
+}
+
+.summary-order__apply.button {
+  @apply w-full;
+  min-width: 0;
+}
+
+.summary-order__coupon-error {
+  @apply caption m-0 text-caramel;
+}
+
+.summary-order__checkout.button,
+.summary-order__continue.button {
+  @apply w-full;
+  min-width: 0;
+}
+
+.summary-order__checkout.button {
+  @apply mb-3;
+}
+
+@media (min-width: 640px) {
+  .summary-order__apply.button {
+    @apply w-auto;
+  }
+}
